@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Firestore security rules for the ward drug-order app.
+// Paste into: Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    // shared list of ready drugs and supplies: every signed-in user reads and edits the same list
+    match /drugs/{id}    { allow read, write: if signedIn(); }
+    match /supplies/{id} { allow read, write: if signedIn(); }
+
+    // one document per patient, classified by ward and day
+    match /patients/{id} {
+      allow read, delete: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.ward in ['الباطنية', 'الجراحة']
+        && request.resource.data.date is string
+        && request.resource.data.name is string
+        && request.resource.data.chart is string
+        && request.resource.data.meds is list;
+    }
+  }
+}
