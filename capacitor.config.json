@@ -1,0 +1,15 @@
+{
+  "appId": "com.alsalam.warddrugs",
+  "appName": "طلبية الأدوية",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#eef4fd"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    }
+  }
+}
