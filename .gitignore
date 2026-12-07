@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# Android build output and machine-specific files
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/app/src/main/assets/public/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# documents / screenshots in the project root may contain patient data — never upload them
+/*.pdf
+/*.jpg
+/*.jpeg
+/*.png
+
+# editor / tool settings
+.claude/
+*.code-workspace
+.vscode/
