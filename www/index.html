@@ -2,6 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<!-- Security: scripts only from this page and the Firebase library (gstatic); network only to Firebase; no plugins / frames
+     from elsewhere. Even if some text slipped through, it could not load outside code or send data anywhere but Firebase.
+     (The code stays inside this one file so the program also opens when the file itself is opened, without a server.) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.gstatic.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://ward-drug-orders.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1024,16 +1029,56 @@
 </div>
 
 <script>
-// safety net: if the Firebase libraries cannot be downloaded (no internet / blocked), the app code never starts —
-// show a clear message with a retry button instead of an endless "loading"
+// safety net: if the app code never starts (Firebase libraries not downloaded, or an error in the code),
+// find out WHY and say it, with a retry button, instead of an endless "loading".
+// It checks every library link that is written in the app code (the import lines), one by one.
 (function(){
+  var done = false, lastError = '';
   document.getElementById('g-retry').addEventListener('click', function(){ location.reload(); });
-  setTimeout(function(){
+  function show(text){
     if (window.__wardAppStarted) return;
     var gate = document.getElementById('gate');
+    gate.hidden = false;
     [].forEach.call(gate.querySelectorAll('[data-view]'), function(v){ v.hidden = v.getAttribute('data-view') !== 'error'; });
-    document.getElementById('g-err-text').textContent = 'تعذر تحميل مكتبات Firebase. تأكد من الاتصال بالإنترنت ثم اضغط "إعادة المحاولة".';
-  }, 20000);
+    document.getElementById('g-err-text').textContent = text;
+  }
+  // the library links, read from the import lines of the app code itself (so they can never differ)
+  function libraryLinks(){
+    var code = (document.querySelector('script[type="module"]') || {}).textContent || '', links = [], m;
+    var re = /import\s[\s\S]*?from\s*["'](https?:\/\/[^"']+)["']/g;
+    while ((m = re.exec(code))) if (links.indexOf(m[1]) < 0) links.push(m[1]);
+    return links;
+  }
+  function check(url){
+    return fetch(url, { cache: 'no-store' })
+      .then(function(r){ return { url: url, ok: r.ok, status: r.status }; },
+            function(){ return { url: url, ok: false, status: 0 }; });
+  }
+  function diagnose(){
+    if (done || window.__wardAppStarted) return;
+    done = true;
+    var links = libraryLinks();
+    if (!links.length) return show('تعذر تشغيل البرنامج: لم يُعثر على روابط مكتبات Firebase في الكود.');
+    if (navigator.onLine === false) return show('لا يوجد اتصال بالإنترنت. اتصل بالإنترنت ثم اضغط "إعادة المحاولة".');
+    show('تعذر تشغيل البرنامج — جارٍ فحص روابط المكتبات…');
+    Promise.all(links.map(check)).then(function(res){
+      var name = function(u){ return u.split('/').pop(); };
+      var bad = res.filter(function(r){ return r.status >= 400; });
+      var unreachable = res.filter(function(r){ return r.status === 0; });
+      if (bad.length) return show('رابط مكتبة غير صحيح في الكود: ' + bad.map(function(r){ return name(r.url) + ' (خطأ ' + r.status + ')'; }).join('، ') +
+        '. الرابط: ' + bad[0].url);
+      if (unreachable.length === res.length) return show('تعذر الوصول إلى خادم مكتبات Firebase (www.gstatic.com). تأكد من الاتصال بالإنترنت، وأن شبكة المستشفى لا تحجب هذا الموقع، ثم اضغط "إعادة المحاولة".');
+      if (unreachable.length) return show('تعذر تحميل بعض مكتبات Firebase: ' + unreachable.map(function(r){ return name(r.url); }).join('، ') + '. الاتصال ضعيف أو متقطع — اضغط "إعادة المحاولة".');
+      show('روابط المكتبات سليمة (' + res.length + ' من ' + res.length + ')، لكن البرنامج لم يبدأ' + (lastError ? ': ' + lastError : '.') + ' اضغط "إعادة المحاولة"، وإذا تكرر أرسل هذه الرسالة للمطوّر.');
+    });
+  }
+  // a library that fails to download raises an error on its script at once → check right away
+  window.addEventListener('error', function(e){
+    if (e && e.message){ lastError = e.message; setTimeout(diagnose, 3000); } // an error in the code before it started
+    if (e && e.target && e.target.tagName === 'SCRIPT') setTimeout(diagnose, 300);
+  }, true);
+  // otherwise: still not started after 20 s (very slow network) → check
+  setTimeout(diagnose, 20000);
 })();
 </script>
 
@@ -1041,12 +1086,12 @@
 // Firebase (project: ward-drug-orders). The web apiKey is a public identifier, not a secret —
 // who can read / write is decided by the Firestore security rules (see firestore.rules).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
 import { getAuth, initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut }
   from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, query, where, onSnapshot, writeBatch, serverTimestamp, runTransaction, arrayUnion, setDoc, getDoc, deleteDoc }
+  collection, doc, query, where, onSnapshot, writeBatch, serverTimestamp, runTransaction, arrayUnion, setDoc, getDoc, deleteDoc,
+  terminate, clearIndexedDbPersistence, waitForPendingWrites }
   from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1055,8 +1100,7 @@ const firebaseConfig = {
   projectId: "ward-drug-orders",
   storageBucket: "ward-drug-orders.firebasestorage.app",
   messagingSenderId: "1217368857",
-  appId: "1:1217368857:web:c3b631bde0104308392b88",
-  measurementId: "G-VZV58738Z6"
+  appId: "1:1217368857:web:c3b631bde0104308392b88"
 };
 const fbApp = initializeApp(firebaseConfig);
 // initializeAuth without the popup / redirect helper: it works the same in a browser and in the Android
@@ -1069,8 +1113,7 @@ catch (e) { auth = getAuth(fbApp); }
 let db;
 try { db = initializeFirestore(fbApp, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
 catch (e) { db = getFirestore(fbApp); }
-// analytics is unavailable in some WebViews / offline — never let it break the app
-isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
+// no analytics: nothing about the users or patients is sent to third parties
 
 (function(){
   'use strict';
@@ -1099,8 +1142,25 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   }
   const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+  // the very first (offline) version kept patient names on the device: once moved to the cloud, wipe them
+  if (lsGet(LEGACY_DONE)) lsDel(KEY);
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // ---- everything read from the database is cleaned before use (security) ----
+  // Text is always escaped when shown; on top of that, ids / numbers / units that are put into the page
+  // unescaped must have the expected shape, so a document written outside the app (crafted with the SDK)
+  // cannot inject HTML or script into other users' screens.
+  const SAFE_ID = /^[A-Za-z0-9_.-]{1,100}$/;
+  const safeId = v => typeof v === 'string' && SAFE_ID.test(v) ? v : '';
+  const safeNum = v => { const n = typeof v === 'number' ? v : Number(v); return Number.isFinite(n) && n > 0 && n < 1e7 ? n : 0; };
+  const safeTxt = (v, max = 300) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').slice(0, max);
+  const UNITS = ['mg', 'g', 'mcg', 'ml', 'IU', 'unit', '%'];
+  const safeUnit = u => UNITS.includes(u) ? u : 'mg';
+  const safeArr = v => Array.isArray(v) ? v : [];
+  // the meds of a patient (open order or a saved one): [{ drugId, qty }] or [{ drugId, dose }]
+  const safeMeds = list => safeArr(list).filter(m => m && safeId(m.drugId) && (safeNum(m.qty) || safeNum(m.dose)))
+    .map(m => safeNum(m.dose) ? { drugId: m.drugId, dose: safeNum(m.dose) } : { drugId: m.drugId, qty: safeNum(m.qty) });
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const normDigits = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
   const normChart = s => normDigits(s).trim().toLowerCase().replace(/\s+/g, '');
@@ -1235,12 +1295,41 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     share: d.share === true,
     supplies: (d.supplies || []).map(l => ({ supplyId: l.supplyId, per: l.per }))
   });
+  // a saved order (archive / today's finished orders): its snapshot is cleaned like live data
+  function cleanSnapshot(x){
+    x = x && typeof x === 'object' ? x : {};
+    const manual = {};
+    if (x.manual && typeof x.manual === 'object') Object.entries(x.manual).forEach(([k, v]) => { if (safeId(k) && safeNum(v)) manual[k] = safeNum(v); });
+    return {
+      patients: safeArr(x.patients).filter(p => p && typeof p === 'object').map(p => ({ name: safeTxt(p.name, 150), chart: safeTxt(p.chart, 40), meds: safeMeds(p.meds) })),
+      drugs: safeArr(x.drugs).filter(d => d && safeId(d.id)).map(d => ({ ...drugDoc(drugFromDoc(d.id, d)), id: d.id, adhoc: d.adhoc === true })),
+      supplies: safeArr(x.supplies).filter(s => s && safeId(s.id)).map(s => ({ id: s.id, name: safeTxt(s.name, 200) })),
+      manual
+    };
+  }
+  function cleanOrder(id, x){
+    x = x || {};
+    return { ...x, id, ward: safeTxt(x.ward, 60), date: safeTxt(x.date, 10), shift: safeTxt(x.shift, 20), n: safeNum(x.n) || 1,
+      serial: safeNum(x.serial) || '', status: x.status === 'closed' ? 'closed' : safeTxt(x.status, 20),
+      responsibleUid: safeId(x.responsibleUid), responsibleName: safeTxt(x.responsibleName, 150), closedBy: safeTxt(x.closedBy, 150),
+      snapshot: x.snapshot ? cleanSnapshot(x.snapshot) : null };
+  }
+  const cleanMero = x => ({ ward: safeTxt(x && x.ward, 60), chart: safeTxt(x && x.chart, 40), name: safeTxt(x && x.name, 150),
+    dates: safeArr(x && x.dates).filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) });
+  function cleanUser(uid, x){
+    x = x || {};
+    return { ...x, uid, name: safeTxt(x.name, 150), email: safeTxt(x.email, 200), requestedWard: safeTxt(x.requestedWard, 60),
+      status: ['pending', 'approved', 'rejected'].includes(x.status) ? x.status : 'pending', role: x.role === 'admin' ? 'admin' : 'user',
+      wards: safeArr(x.wards).filter(w => typeof w === 'string'), wardsPending: safeArr(x.wardsPending).filter(w => typeof w === 'string'),
+      manages: safeArr(x.manages).filter(w => typeof w === 'string') };
+  }
   function drugFromDoc(id, x){
-    const d = { id, name: String(x.name || ''), form: '',
-      supplies: Array.isArray(x.supplies) ? x.supplies.filter(l => l && l.supplyId).map(l => ({ supplyId: l.supplyId, per: l.per > 0 ? l.per : 1 })) : [] };
-    if (x.generic) d.generic = x.generic;
-    if (x.dform) d.dform = x.dform;
-    if (x.str && x.str.v > 0) d.str = { v: x.str.v, u: x.str.u };
+    x = x || {};
+    const d = { id, name: safeTxt(x.name, 200), form: '',
+      supplies: safeArr(x.supplies).filter(l => l && safeId(l.supplyId)).map(l => ({ supplyId: l.supplyId, per: safeNum(l.per) || 1 })) };
+    if (x.generic) d.generic = safeTxt(x.generic, 150);
+    if (x.dform) d.dform = safeTxt(x.dform, 40);
+    if (x.str && safeNum(x.str.v)) d.str = { v: safeNum(x.str.v), u: safeUnit(x.str.u) };
     if (x.share === true) d.share = true;
     return d;
   }
@@ -1252,9 +1341,9 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     adhoc: p.meds.map(m => drugById(m.drugId)).filter(d => d && d.adhoc).map(d => ({ id: d.id, name: d.name }))
   });
   function patientFromDoc(id, x, adhoc){
-    (Array.isArray(x.adhoc) ? x.adhoc : []).forEach(a => { if (a && a.id && !adhoc.has(a.id)) adhoc.set(a.id, { id: a.id, name: String(a.name || ''), form: '', supplies: [], adhoc: true }); });
-    return { id, name: String(x.name || ''), chart: String(x.chart || ''), createdByUid: x.createdByUid || '', createdByName: x.createdByName || x.createdBy || '',
-      meds: (Array.isArray(x.meds) ? x.meds : []).filter(m => m && m.drugId && (m.qty > 0 || m.dose > 0)).map(m => m.dose > 0 ? { drugId: m.drugId, dose: m.dose } : { drugId: m.drugId, qty: m.qty }) };
+    safeArr(x.adhoc).forEach(a => { if (a && safeId(a.id) && !adhoc.has(a.id)) adhoc.set(a.id, { id: a.id, name: safeTxt(a.name, 200), form: '', supplies: [], adhoc: true }); });
+    return { id, name: safeTxt(x.name, 150), chart: safeTxt(x.chart, 40), createdByUid: safeId(x.createdByUid), createdByName: safeTxt(x.createdByName || x.createdBy, 150),
+      meds: safeMeds(x.meds) };
   }
 
   function sync(){
@@ -1319,14 +1408,14 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     catalogUnsubs.push(onSnapshot(collection(db, 'drugs'), opts, snap => {
       fromServer.drugs = fromServer.drugs || !snap.metadata.fromCache;
       if (loaded.drugs && !snap.docChanges().length) return afterSnapshot(false);
-      catalog.drugs = snap.docs.map(s => drugFromDoc(s.id, s.data()));
+      catalog.drugs = snap.docs.filter(s => safeId(s.id)).map(s => drugFromDoc(s.id, s.data()));
       synced.drugs = new Map(catalog.drugs.map(d => [d.id, JSON.stringify(drugDoc(d))]));
       loaded.drugs = true; rebuildDrugs(); afterSnapshot(true);
     }, onSnapErr));
     catalogUnsubs.push(onSnapshot(collection(db, 'supplies'), opts, snap => {
       fromServer.supplies = fromServer.supplies || !snap.metadata.fromCache;
       if (loaded.supplies && !snap.docChanges().length) return afterSnapshot(false);
-      catalog.supplies = snap.docs.map(s => ({ id: s.id, name: String(s.data().name || '') }));
+      catalog.supplies = snap.docs.filter(s => safeId(s.id)).map(s => ({ id: s.id, name: safeTxt(s.data().name, 200) }));
       synced.supplies = new Map(catalog.supplies.map(s => [s.id, JSON.stringify(supplyDoc(s))]));
       loaded.supplies = true; rebuildDrugs(); afterSnapshot(true);
     }, onSnapErr));
@@ -1363,7 +1452,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   function listenOrder(){
     if (orderUnsub) orderUnsub();
     orderUnsub = onSnapshot(doc(db, 'orders', session.orderId), snap => {
-      session.order = snap.exists() ? snap.data() : null;
+      session.order = snap.exists() ? cleanOrder(snap.id, snap.data()) : null;
       scheduleRender();
     }, onSnapErr);
   }
@@ -1371,7 +1460,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   function listenExtras(){
     stopExtras();
     extraUnsubs.push(onSnapshot(query(collection(db, 'mero'), where('ward', '==', session.ward)), snap => {
-      meroLog = snap.docs.map(s => s.data()); scheduleRender();
+      meroLog = snap.docs.map(s => cleanMero(s.data())); scheduleRender();
     }, onSnapErr));
     listenArchive(archiveDate || dateIn.value);
   }
@@ -1379,14 +1468,14 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   function listenDay(){
     if (dayUnsub) dayUnsub();
     dayUnsub = onSnapshot(query(collection(db, 'orders'), where('ward', '==', session.ward), where('date', '==', session.date)), snap => {
-      dayOrders = snap.docs.map(s => ({ id: s.id, ...s.data() })); scheduleRender();
+      dayOrders = snap.docs.filter(s => safeId(s.id)).map(s => cleanOrder(s.id, s.data())); scheduleRender();
     }, onSnapErr);
   }
   function listenArchive(date){
     if (archiveUnsub) archiveUnsub();
     archiveDate = date; archiveOrders = [];
     archiveUnsub = onSnapshot(query(collection(db, 'orders'), where('ward', '==', session.ward), where('date', '==', date)), snap => {
-      archiveOrders = snap.docs.map(s => ({ id: s.id, ...s.data() })); scheduleRender();
+      archiveOrders = snap.docs.filter(s => safeId(s.id)).map(s => cleanOrder(s.id, s.data())); scheduleRender();
     }, onSnapErr);
   }
   function stopExtras(){
@@ -1403,7 +1492,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
       fromServer.patients = fromServer.patients || !snap.metadata.fromCache;
       if (loaded.patients && !snap.docChanges().length) return afterSnapshot(false);
       const adhoc = new Map();
-      state.patients = snap.docs.map(s => patientFromDoc(s.id, s.data(), adhoc));
+      state.patients = snap.docs.filter(s => safeId(s.id)).map(s => patientFromDoc(s.id, s.data(), adhoc));
       patientAdhoc = [...adhoc.values()];
       rebuildDrugs();
       synced.patients = new Map(state.patients.map(p => [p.id, JSON.stringify(patientDoc(p))]));
@@ -1436,7 +1525,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     // patients saved on this device by the old (offline) version: offer to move them to this ward / day once
     if (!legacyAsked && seeded && fromServer.patients && legacy){
       legacyAsked = true;
-      const old = legacy; legacy = null; lsSet(LEGACY_DONE, '1');
+      const old = legacy; legacy = null; lsSet(LEGACY_DONE, '1'); lsDel(KEY);
       if (old.patients.length) setTimeout(() => {
         if (!confirm(`يوجد ${old.patients.length} مريض محفوظ على هذا الجهاز من النسخة السابقة.\nرفعهم إلى قسم ${session.ward} بتاريخ ${fmtDate()}؟`)) return;
         const n = importPatients(old); save(); renderAll();
@@ -1854,7 +1943,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     session.profile = null;
     let hadProfile = false;
     profileUnsub = onSnapshot(doc(db, 'users', myUid()), snap => {
-      session.profile = snap.exists() ? snap.data() : null;
+      session.profile = snap.exists() ? cleanUser(snap.id, snap.data()) : null;
       // the admin / ward manager deleted this account while it was open → out, with the reason on the login screen
       if (hadProfile && !session.profile && !snap.metadata.hasPendingWrites){ deletedNotice = true; logout(); return; }
       hadProfile = !!session.profile;
@@ -1947,7 +2036,38 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     const q = isAdmin() || isWardMgr() ? collection(db, 'users')
       : session.ward && allowedWards().length ? query(collection(db, 'users'), where('wards', 'array-contains', session.ward)) : null;
     if (!q) return;
-    usersUnsub = onSnapshot(q, snap => { allUsers = snap.docs.map(s => ({ uid: s.id, ...s.data() })); scheduleRender(); }, err => console.error(err));
+    usersUnsub = onSnapshot(q, snap => {
+      allUsers = dedupeUsers(snap.docs.filter(s => safeId(s.id)).map(s => cleanUser(s.id, s.data())));
+      scheduleRender();
+    }, err => console.error(err));
+  }
+  // ---- one account per email ----
+  // Firebase allows only one login per email. When a login is deleted in Firebase Console and the person signs
+  // up again, he gets a new id and his old record stays behind (same name, same email). Of the records with the
+  // same email only one can still sign in: keep that one (mine, else the newest) and delete the others.
+  const tsMs = t => typeof t === 'number' ? t : t && typeof t.toMillis === 'function' ? t.toMillis() : t && t.seconds ? t.seconds * 1000 : 0;
+  const removingDup = new Set();
+  function dedupeUsers(list){
+    const byEmail = new Map(), keep = [];
+    list.forEach(u => {
+      const e = normEmail(u.email);
+      if (!e){ keep.push(u); return; }
+      if (!byEmail.has(e)) byEmail.set(e, []);
+      byEmail.get(e).push(u);
+    });
+    byEmail.forEach(group => {
+      if (group.length === 1){ keep.push(group[0]); return; }
+      const winner = group.find(u => u.uid === myUid())
+        || [...group].sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt) || (b.uid === myUid()) - (a.uid === myUid()))[0];
+      keep.push(winner);
+      // only the admin deletes; the others simply see one entry. Never guess: same creation time → keep both records
+      const sure = winner.uid === myUid() || group.every(u => u === winner || tsMs(u.createdAt) < tsMs(winner.createdAt));
+      if (isAdmin() && sure) group.filter(u => u !== winner && u.uid !== myUid() && u.role !== 'admin' && !removingDup.has(u.uid)).forEach(u => {
+        removingDup.add(u.uid);
+        deleteDoc(doc(db, 'users', u.uid)).catch(err => { console.error(err); removingDup.delete(u.uid); });
+      });
+    });
+    return keep;
   }
   const wardMembers = () => allUsers.filter(u => u.role === 'admin' || (u.status === 'approved' && (u.wards || []).includes(session.ward)))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar'));
@@ -1977,12 +2097,27 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     profileUnsub = usersUnsub = null;
     stopSlot(); stopExtras(); stopCatalog();
   }
+  const NOTICE = 'wardDrugOrder.notice';
   async function logout(){
     if (signingOut) return;
     signingOut = true;
-    try{ stopAllListeners(); await signOut(auth); }
-    catch(err){ console.error(err); }
+    let sent = false;
+    try{
+      stopAllListeners();
+      // changes typed while offline are sent first (they belong to this account); 4 s at most
+      sent = await Promise.race([waitForPendingWrites(db).then(() => true, () => false), new Promise(r => setTimeout(() => r(false), 4000))]);
+      await signOut(auth);
+    }catch(err){ console.error(err); }
     finally{ signingOut = false; }
+    if (sent) await wipeDeviceCache();
+  }
+  // the offline copy of the patients stays on the device after logout: wipe it, so the next person using this
+  // phone / computer cannot read it (skipped when unsent changes are still waiting for the network)
+  async function wipeDeviceCache(){
+    try{ await terminate(db); }catch(e){ return; }
+    try{ await clearIndexedDbPersistence(db); }catch(e){ console.warn(e); }
+    try{ if (deletedNotice) sessionStorage.setItem(NOTICE, 'deleted'); }catch(e){}
+    location.reload(); // a fresh start on the login screen (the database connection was closed)
   }
   onAuthStateChanged(auth, user => {
     session.user = user;
@@ -2000,7 +2135,8 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     const last = lsGet(LAST_EMAIL);
     if (last && !$('#g-email').value) $('#g-email').value = last;
     setAuthMode(last ? 'login' : 'signup');
-    if (deletedNotice){ deletedNotice = false; setMsg($('#g-msg'), '⚠ حذف المسؤول هذا الحساب من البرنامج. للدخول مرة أخرى سجّل الدخول وأرسل طلباً جديداً.'); }
+    let notice = null; try{ notice = sessionStorage.getItem(NOTICE); sessionStorage.removeItem(NOTICE); }catch(e){}
+    if (deletedNotice || notice === 'deleted'){ deletedNotice = false; setMsg($('#g-msg'), '⚠ حذف المسؤول هذا الحساب من البرنامج. للدخول مرة أخرى سجّل الدخول وأرسل طلباً جديداً.'); }
     showGate('auth');
   });
 
@@ -2975,7 +3111,8 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   // live: drug names from the drug list; archive: from the drug list saved with that order
   function medsWithNames(p, drugs){
     return p.meds.map(m => { const d = drugs.find(x => x.id === m.drugId);
-      return d ? { name: d.name, qty: m.qty, dose: m.dose, unit: m.dose != null ? ((normStr(d.str) || strengthIn(d.name) || {}).unit || 'mg') : '' } : null; }).filter(Boolean);
+      return d ? { name: d.name, qty: safeNum(m.qty), dose: m.dose != null ? safeNum(m.dose) : undefined,
+        unit: m.dose != null ? String((normStr(d.str) || strengthIn(d.name) || {}).unit || 'mg').replace(/[^A-Za-z%]/g, '') : '' } : null; }).filter(Boolean);
   }
   const medQty = m => m.dose != null ? `${fmtN(m.dose)} ${m.unit}` : `× ${m.qty}`;
   const shiftIdx = s => { const i = SHIFTS.indexOf(s); return i < 0 ? 9 : i; };
@@ -3086,10 +3223,10 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   function printArchived(o, which){
     const snap = o.snapshot, saved = state;
     state = { ...state, ward: o.ward,
-      drugs: (snap.drugs || []).map(d => Object.assign(drugFromDoc(d.id, d), d.adhoc ? { adhoc: true } : {})),
-      supplies: (snap.supplies || []).map(s => ({ id: s.id, name: s.name })),
-      patients: (snap.patients || []).map((p, i) => ({ id: 'a' + i, name: p.name, chart: p.chart, meds: p.meds || [] })),
-      manual: snap.manual || {} };
+      drugs: snap.drugs.map(d => Object.assign(drugFromDoc(d.id, d), d.adhoc ? { adhoc: true } : {})),
+      supplies: snap.supplies.map(s => ({ id: s.id, name: s.name })),
+      patients: snap.patients.map((p, i) => ({ id: 'a' + i, name: p.name, chart: p.chart, meds: p.meds })),
+      manual: snap.manual };
     printMeta = { date: isoToDmy(o.date), shift: o.shift, serial: o.serial, n: o.n };
     const showAll = $('#show-all').checked; $('#show-all').checked = false;
     try{
