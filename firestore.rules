@@ -28,6 +28,15 @@ service cloud.firestore {
       return exists(orderPath(oid)) && get(orderPath(oid)).data.get('responsibleUid', null) == request.auth.uid;
     }
     function changed(k) { return k in request.resource.data.diff(resource.data).affectedKeys(); }
+    // a text field of a sensible size (no huge or wrongly-typed values)
+    function textOk(v, max) { return v is string && v.size() <= max; }
+    function patientOk(d) {
+      return textOk(d.name, 150) && textOk(d.chart, 40) && d.orderId is string
+        && d.meds is list && d.meds.size() <= 200 && d.get('adhoc', []) is list && d.get('adhoc', []).size() <= 100;
+    }
+    function drugOk(d) {
+      return textOk(d.name, 200) && d.get('supplies', []) is list && d.get('supplies', []).size() <= 50;
+    }
     function wardOk(w) { return w in ['الباطنية', 'جراحة أصيل', 'جراحة بديل', 'النسائية', 'الخدج', 'الأطفال', 'العناية المركزة ICU']; }
     // ward manager ("مسؤول الردهة"): the wards the admin made this person responsible for
     function myManages() { return approved() ? me().get('manages', []) : []; }
@@ -71,7 +80,7 @@ service cloud.firestore {
       allow read: if signedIn() && (request.auth.uid == uid || approved());
       allow create: if signedIn() && request.auth.uid == uid && (
         (request.resource.data.status == 'pending' && request.resource.data.role == 'user'
-          && request.resource.data.wards.size() == 0 && request.resource.data.name is string
+          && request.resource.data.wards.size() == 0 && textOk(request.resource.data.name, 150)
           && listOf(request.resource.data, 'wardsPending').size() == 0
           && listOf(request.resource.data, 'manages').size() == 0)
         || (request.resource.data.role == 'admin' && claimingAdmin()));
@@ -91,19 +100,22 @@ service cloud.firestore {
     }
 
     // ---- shared drug list (every approved user) ----
-    match /drugs/{id}    { allow read, write: if approved(); }
-    match /supplies/{id} { allow read, write: if approved(); }
+    match /drugs/{id} {
+      allow read, delete: if approved();
+      allow create, update: if approved() && drugOk(request.resource.data);
+    }
+    match /supplies/{id} {
+      allow read, delete: if approved();
+      allow create, update: if approved() && textOk(request.resource.data.name, 200);
+    }
 
     // ---- patients of an open order ----
     match /patients/{id} {
       allow read: if approvedFor(resource.data.ward);
       allow create: if approvedFor(request.resource.data.ward) && wardOk(request.resource.data.ward)
         && request.resource.data.createdByUid == request.auth.uid
-        && request.resource.data.orderId is string
-        && request.resource.data.name is string
-        && request.resource.data.chart is string
-        && request.resource.data.meds is list;
-      allow update: if approvedFor(resource.data.ward)
+        && patientOk(request.resource.data);
+      allow update: if approvedFor(resource.data.ward) && patientOk(request.resource.data)
         && request.resource.data.ward == resource.data.ward
         && request.resource.data.orderId == resource.data.orderId
         && request.resource.data.get('createdByUid', null) == resource.data.get('createdByUid', null)
@@ -126,9 +138,30 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // which order of a ward / day / shift is open, the serial counter, the Meropenem log
-    match /slots/{id}    { allow read: if approved(); allow write: if approvedFor(request.resource.data.ward); }
-    match /counters/{id} { allow read, write: if approved(); }
-    match /mero/{id}     { allow read: if approved(); allow write: if approvedFor(request.resource.data.ward); }
+    // which order of a ward / day / shift is open (no patient data); a slot never moves to another ward
+    match /slots/{id} {
+      allow read: if approved();
+      allow create: if approvedFor(request.resource.data.ward) && wardOk(request.resource.data.ward)
+        && request.resource.data.current is int;
+      allow update: if approvedFor(resource.data.ward) && request.resource.data.ward == resource.data.ward
+        && request.resource.data.current is int;
+    }
+    // the serial number of the orders: only goes up by one (cannot be reset or skipped)
+    match /counters/{id} {
+      allow read: if approved();
+      allow create: if approved() && request.resource.data.last == 1;
+      allow update: if approved() && request.resource.data.last == resource.data.last + 1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['last']);
+    }
+    // the Meropenem log holds patient names: only the people of that ward read it; an entry never changes ward
+    match /mero/{id} {
+      allow read: if approvedFor(resource.data.ward);
+      allow create: if approvedFor(request.resource.data.ward) && wardOk(request.resource.data.ward)
+        && textOk(request.resource.data.name, 150) && textOk(request.resource.data.chart, 40)
+        && request.resource.data.dates is list;
+      allow update: if approvedFor(resource.data.ward) && request.resource.data.ward == resource.data.ward
+        && textOk(request.resource.data.name, 150) && request.resource.data.dates is list;
+      allow delete: if isAdmin();
+    }
   }
 }
