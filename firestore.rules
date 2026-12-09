@@ -2,24 +2,133 @@ rules_version = '2';
 
 // Firestore security rules for the ward drug-order app.
 // Paste into: Firebase console → Firestore Database → Rules → Publish.
+//
+// - A new account (email + password + الاسم الثلاثي) can do nothing until the admin approves it for one or more wards.
+// - The first person to press "اجعلني المسؤول" (while no admin exists) becomes the program's admin.
+// - Approved users work only in their approved wards: they add patients and change the patients THEY added.
+// - The person responsible for an order (or the admin) changes every patient, deletes any name and closes the order.
+// - The admin appoints a manager for each ward. A ward with a manager needs his approval too (after the admin's):
+//   the admin's approval puts the ward in "wardsPending", the ward manager moves it to "wards".
+// - The admin, or the manager of the person's ward(s), can delete an account from the program.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
+    function userPath(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function hasMe() { return signedIn() && exists(userPath(request.auth.uid)); }
+    function me() { return get(userPath(request.auth.uid)).data; }
+    function isAdmin() { return hasMe() && me().get('role', 'user') == 'admin'; }
+    function approved() { return hasMe() && (me().get('role', 'user') == 'admin' || me().get('status', '') == 'approved'); }
+    function approvedFor(w) {
+      return hasMe() && (me().get('role', 'user') == 'admin'
+        || (me().get('status', '') == 'approved' && w in me().get('wards', [])));
+    }
+    function orderPath(oid) { return /databases/$(database)/documents/orders/$(oid); }
+    function isOrderResp(oid) {
+      return exists(orderPath(oid)) && get(orderPath(oid)).data.get('responsibleUid', null) == request.auth.uid;
+    }
+    function changed(k) { return k in request.resource.data.diff(resource.data).affectedKeys(); }
+    function wardOk(w) { return w in ['الباطنية', 'جراحة أصيل', 'جراحة بديل', 'النسائية', 'الخدج', 'الأطفال', 'العناية المركزة ICU']; }
+    // ward manager ("مسؤول الردهة"): the wards the admin made this person responsible for
+    function myManages() { return approved() ? me().get('manages', []) : []; }
+    function listOf(d, k) { return d.get(k, []); }
+    // a ward manager changes another person's wards only inside his own wards:
+    // approves a ward the admin passed to him (wardsPending → wards), refuses it, or takes the person out
+    function wardMgrUpdate(uid) {
+      let mine = myManages();
+      let oldW = listOf(resource.data, 'wards').toSet();
+      let newW = listOf(request.resource.data, 'wards').toSet();
+      let oldP = listOf(resource.data, 'wardsPending').toSet();
+      let newP = listOf(request.resource.data, 'wardsPending').toSet();
+      return mine.size() > 0 && request.auth.uid != uid
+        && resource.data.get('status', '') == 'approved' && resource.data.get('role', 'user') != 'admin'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['wards', 'wardsPending', 'wardsBy', 'wardsAt'])
+        && newW.difference(oldW).union(oldW.difference(newW)).hasOnly(mine)
+        && newP.difference(oldP).union(oldP.difference(newP)).hasOnly(mine)
+        && newW.difference(oldW).hasOnly(listOf(resource.data, 'wardsPending'))
+        && newP.difference(oldP).size() == 0;
+    }
+    // a ward manager deletes only accounts that belong to his ward(s) alone
+    function wardMgrDelete(uid) {
+      let mine = myManages();
+      return mine.size() > 0 && request.auth.uid != uid
+        && resource.data.get('role', 'user') != 'admin'
+        && listOf(resource.data, 'manages').size() == 0
+        && listOf(resource.data, 'wards').hasOnly(mine)
+        && listOf(resource.data, 'wardsPending').hasOnly(mine)
+        && (listOf(resource.data, 'wards').size() > 0 || listOf(resource.data, 'wardsPending').size() > 0
+            || resource.data.get('requestedWard', '') in mine);
+    }
+    function bootstrapPath() { return /databases/$(database)/documents/config/bootstrap; }
+    // making yourself the admin is possible only once: while config/bootstrap does not exist, and created together with it
+    function claimingAdmin() {
+      return !exists(bootstrapPath()) && existsAfter(bootstrapPath())
+        && getAfter(bootstrapPath()).data.uid == request.auth.uid;
+    }
 
-    // shared list of ready drugs and supplies: every signed-in user reads and edits the same list
-    match /drugs/{id}    { allow read, write: if signedIn(); }
-    match /supplies/{id} { allow read, write: if signedIn(); }
+    // ---- accounts ----
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || approved());
+      allow create: if signedIn() && request.auth.uid == uid && (
+        (request.resource.data.status == 'pending' && request.resource.data.role == 'user'
+          && request.resource.data.wards.size() == 0 && request.resource.data.name is string
+          && listOf(request.resource.data, 'wardsPending').size() == 0
+          && listOf(request.resource.data, 'manages').size() == 0)
+        || (request.resource.data.role == 'admin' && claimingAdmin()));
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid && request.resource.data.role == 'admin' && claimingAdmin())
+        || (signedIn() && request.auth.uid == uid && !changed('status') && !changed('role') && !changed('wards')
+            && !changed('wardsPending') && !changed('manages'))
+        || wardMgrUpdate(uid);
+      // deleting an account removes it from the program (the person loses every ward); the admin, or the
+      // manager of the ward(s) the person belongs to
+      allow delete: if isAdmin() || wardMgrDelete(uid);
+    }
+    match /config/bootstrap {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && getAfter(userPath(request.auth.uid)).data.role == 'admin';
+    }
 
-    // one document per patient, classified by ward and day
+    // ---- shared drug list (every approved user) ----
+    match /drugs/{id}    { allow read, write: if approved(); }
+    match /supplies/{id} { allow read, write: if approved(); }
+
+    // ---- patients of an open order ----
     match /patients/{id} {
-      allow read, delete: if signedIn();
-      allow create, update: if signedIn()
-        && request.resource.data.ward in ['الباطنية', 'الجراحة']
-        && request.resource.data.date is string
+      allow read: if approvedFor(resource.data.ward);
+      allow create: if approvedFor(request.resource.data.ward) && wardOk(request.resource.data.ward)
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.orderId is string
         && request.resource.data.name is string
         && request.resource.data.chart is string
         && request.resource.data.meds is list;
+      allow update: if approvedFor(resource.data.ward)
+        && request.resource.data.ward == resource.data.ward
+        && request.resource.data.orderId == resource.data.orderId
+        && request.resource.data.get('createdByUid', null) == resource.data.get('createdByUid', null)
+        && (resource.data.get('createdByUid', null) == request.auth.uid || isOrderResp(resource.data.orderId) || isAdmin());
+      allow delete: if approvedFor(resource.data.ward)
+        && (resource.data.get('createdByUid', null) == request.auth.uid || isOrderResp(resource.data.orderId) || isAdmin());
     }
+
+    // ---- orders (open + archive): only the responsible person / admin hands over or closes ----
+    match /orders/{id} {
+      allow read: if approved() && (resource == null || approvedFor(resource.data.ward));
+      allow create: if approvedFor(request.resource.data.ward) && request.resource.data.get('status', 'open') != 'closed';
+      allow update: if approvedFor(resource.data.ward)
+        && request.resource.data.ward == resource.data.ward
+        && (!changed('responsibleUid') || isAdmin()
+            || resource.data.get('responsibleUid', null) == null
+            || resource.data.get('responsibleUid', null) == request.auth.uid)
+        && (!changed('status') || isAdmin() || resource.data.get('responsibleUid', null) == request.auth.uid)
+        && (!changed('snapshot') || isAdmin() || resource.data.get('responsibleUid', null) == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // which order of a ward / day / shift is open, the serial counter, the Meropenem log
+    match /slots/{id}    { allow read: if approved(); allow write: if approvedFor(request.resource.data.ward); }
+    match /counters/{id} { allow read, write: if approved(); }
+    match /mero/{id}     { allow read: if approved(); allow write: if approvedFor(request.resource.data.ward); }
   }
 }
