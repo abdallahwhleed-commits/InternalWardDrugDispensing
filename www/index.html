@@ -482,6 +482,146 @@
     #pk-skip{grid-column:1/-1}
   }
 
+  /* ---------- paper order form "طلبية علاج الردهات" (final order) ---------- */
+  .rx-page{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px;color:#111}
+  .rx-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  .rx-serial{font-size:15px;justify-self:end;text-align:left;direction:rtl}
+  .rx-serial b{font-size:20px;letter-spacing:1px;margin-inline-start:6px;color:var(--danger)}
+  .rx-serial small{display:block;font-size:11px;color:var(--muted)}
+  .rx-hosp{font-size:20px;font-weight:700;text-align:center}
+  .rx-title{text-align:center;font-size:17px;font-weight:800;margin:6px 0 10px}
+  .rx-meta{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px;flex-wrap:wrap}
+  table.rx{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+  table.rx th,table.rx td{border:1.2px solid #222;padding:4px 6px;text-align:center;vertical-align:middle;overflow:hidden}
+  table.rx thead th{font-weight:700;background:var(--pri-l)}
+  table.rx tbody tr{height:34px}
+  table.rx td.nm{text-align:right;font-weight:700;word-break:break-word}
+  table.rx td.num{font-weight:800;font-size:15px}
+  table.rx td.words{font-size:12.5px}
+  table.rx .rx-share{display:block;font-size:10.5px;font-weight:400}
+  table.rx .rx-note{font-size:11px;color:var(--muted);font-weight:400}
+  table.rx td.rx-sum{text-align:left;font-weight:800;padding-left:10px}
+  .rx-signs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:26px;text-align:center;font-weight:700;font-size:14px}
+  .rx-signs div{padding-top:28px}
+  #archive-print{display:none}
+  @media screen and (max-width:640px){
+    .rx-page{padding:10px;overflow-x:auto}
+    table.rx{min-width:640px;font-size:12.5px}
+    .rx-signs{font-size:11px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  }
+
+  /* ---------- accounts: sign-up fields, responsible person, locked patients, users tab ---------- */
+  .gate input.g-rtl{text-align:right;direction:rtl}
+  .g-tabs{display:flex;gap:6px;background:var(--soft,#eef2f7);border-radius:12px;padding:4px;margin:6px 0 14px}
+  .g-tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px 6px;font:inherit;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+  .g-tabs button.on{background:var(--pri);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-left:46px}
+  .pw-eye{position:absolute;left:4px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:20px;padding:6px 8px;cursor:pointer;opacity:.55}
+  .pw-eye.on{opacity:1}
+  .g-hint{font-weight:400;color:var(--muted);font-size:11.5px}
+  .g-help{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--amber,#f59e0b);border-radius:12px;background:#fffbeb;font-size:13.5px;line-height:1.7;display:flex;flex-direction:column;gap:7px}
+  .g-help[hidden]{display:none}
+  .g-help .btn{justify-content:center}
+  .gate .g-select{width:100%;font-size:16px;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--input)}
+  .ward-pick button[hidden]{display:none!important}
+  .ob-resp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+  .ob-resp-row select{padding:5px 8px;font-size:13px;border-radius:8px;max-width:220px}
+  .ob-none{color:#b45309} .ob-me{color:var(--ok);font-weight:700}
+  .patient.locked .patient-head{opacity:.92}
+  .lock-tag{font-size:18px;padding:0 4px}
+  .lock-note{font-size:12.5px;color:var(--muted);background:var(--soft);border:1px dashed var(--line);border-radius:9px;padding:8px 10px;text-align:center}
+  .user-card.st-pending{border-inline-start:5px solid var(--amber)}
+  .user-card.st-approved{border-inline-start:5px solid var(--green)}
+  .user-card.st-rejected{border-inline-start:5px solid #94a3b8;opacity:.8}
+  .user-wards{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px}
+  .user-wards label{display:flex;gap:5px;align-items:center;cursor:pointer}
+  .user-wards input{width:18px;height:18px;accent-color:var(--pri)}
+
+  /* ---------- current order bar, Meropenem / archive ---------- */
+  .order-bar:empty{display:none}
+  .order-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--line);border-inline-start:5px solid var(--pri);
+    border-radius:14px;padding:10px 14px;margin-bottom:14px;box-shadow:var(--shadow);font-size:14px}
+  .order-bar .ob-info{flex:1;min-width:220px;line-height:1.8}
+  .order-bar small{color:var(--muted)}
+  .ob-chip{display:inline-block;background:var(--pri);color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;margin-inline-end:6px}
+  .ob-chip.mgr{background:#0f766e}
+  /* dosage form: a text field with its own drop-down list (new forms typed here join the list) */
+  .combo{position:relative}
+  .combo .combo-in{width:100%;padding-left:40px}
+  .combo-btn{position:absolute;left:3px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:18px;padding:6px 10px;cursor:pointer;color:var(--muted)}
+  .combo-list{position:absolute;z-index:30;top:calc(100% + 4px);right:0;left:0;max-height:260px;overflow:auto;background:var(--card,#fff);
+    border:1.5px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.16);padding:5px}
+  .combo-list[hidden]{display:none}
+  .combo-list button{display:block;width:100%;text-align:right;border:0;background:transparent;font:inherit;font-size:15px;padding:9px 12px;border-radius:8px;cursor:pointer}
+  .combo-list button:hover,.combo-list button.on{background:var(--pri-l)}
+  .combo-list button.add{color:var(--pri-d);font-weight:700;border-top:1px dashed var(--line);border-radius:0 0 8px 8px}
+  .combo-list .empty{padding:8px 12px;color:var(--muted);font-size:13px}
+  .mgr-card h3{margin:0 0 6px;font-size:16px}
+  .mgr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
+  .mgr-grid label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+  .mgr-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 0;border-top:1px dashed var(--line)}
+  .mgr-row span{flex:1;min-width:150px}
+  .user-wards small.wait{color:#b45309;font-weight:700}
+  .btn.ghost-danger{background:transparent;color:#b91c1c;border:1.5px solid #fca5a5;box-shadow:none;text-shadow:none}
+  .finish-btn[disabled]{opacity:.55;pointer-events:none}
+  .day-chip{display:inline-block;direction:ltr;background:var(--pri);color:#fff;font-weight:800;border-radius:20px;padding:1px 10px;font-size:13px}
+  .st-on{color:#15803d;font-weight:700} .st-off{color:#94a3b8;font-weight:700}
+  .arch-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+  .arch-head .grow{flex:1}
+  .arch-no{min-width:64px;padding:6px 8px;border-radius:12px;background:var(--pri);color:#fff;text-align:center;font-size:11px;line-height:1.2}
+  .arch-no b{display:block;font-size:20px}
+  .arch-t{font-weight:800;font-size:16px}
+  .arch .sub{font-size:12.5px;color:var(--muted)}
+  @media print{
+    .day-chip{background:none!important;color:#000!important;padding:0}
+    table.grid th,table.grid td,table.sum td{background:#fff!important}
+  }
+
+  /* ---------- colour themes: the whole program follows the chosen colour (no plain white cards / inputs) ---------- */
+  .themes{display:flex;gap:7px;align-items:center;background:rgba(255,255,255,.2);padding:6px 9px;border-radius:14px}
+  .themes button{width:26px;height:26px;border-radius:50%;border:2.5px solid rgba(255,255,255,.75);background:var(--sw);cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .themes button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.25);transform:scale(1.12)}
+  :root,:root[data-theme="blue"]{--pri:#2563eb;--pri-d:#1e40af;--pri-l:#dbeafe;--bg:#e6effc;--card:#f3f7ff;--soft:#e8f0fe;--line:#cbdbf3;--input:#f7faff;--g1:#1d4ed8;--g2:#3b82f6;--g3:#7dd3fc}
+  :root[data-theme="green"]{--pri:#059669;--pri-d:#065f46;--pri-l:#d1fae5;--bg:#e3f4eb;--card:#f0faf4;--soft:#e1f5ea;--line:#bfe3cf;--input:#f6fcf8;--g1:#047857;--g2:#10b981;--g3:#6ee7b7}
+  :root[data-theme="pink"]{--pri:#db2777;--pri-d:#9d174d;--pri-l:#fce7f3;--bg:#fae8f1;--card:#fdf2f7;--soft:#fbe6f0;--line:#f1cadd;--input:#fef7fa;--g1:#be185d;--g2:#ec4899;--g3:#f9a8d4}
+  :root[data-theme="gray"]{--pri:#475569;--pri-d:#1e293b;--pri-l:#e2e8f0;--bg:#e9edf2;--card:#f4f6f9;--soft:#eaeef3;--line:#d0d7e1;--input:#f8fafc;--g1:#334155;--g2:#64748b;--g3:#cbd5e1}
+  body{background:radial-gradient(circle at 100% 0,var(--pri-l),transparent 45%),var(--bg)}
+  .app-bar,.picker-head{background:linear-gradient(120deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%)}
+  .gate{background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%)}
+  .btn,.btn.blue{background:linear-gradient(135deg,var(--g3),var(--pri))}
+  .btn.ghost{background:var(--card);color:var(--pri-d);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--pri-l)}
+  nav button.active,nav button[data-tab].active{color:var(--pri-d)}
+  .card,.patient,.toolbar,.stat,.sheet,.drug-item,.picker-foot,.tile,.gate-card,.order-bar{background:var(--card)}
+  .card,.patient,.toolbar,.stat,.sheet{border-color:var(--line)}
+  .patient-head{background:linear-gradient(180deg,var(--pri-l),var(--card))}
+  .patient::before{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .avatar{background:linear-gradient(135deg,var(--g3),var(--pri))}
+  input[type=text],input[type=number],input[type=date],input[type=email],input[type=password],select,.gate input{background:var(--input);border-color:var(--line)}
+  input:focus,select:focus,.gate input:focus{outline-color:var(--pri-l);border-color:var(--pri)}
+  .add-med{background:var(--soft);border-color:var(--line)}
+  table.meds td.q b{background:var(--pri-l);color:var(--pri-d)}
+  table.grid thead th,table.sum th{background:var(--pri-l)}
+  table.grid td.cell.has{background:var(--pri-l)!important}
+  table.grid tbody tr:nth-child(even) td,table.sum tbody tr:nth-child(even) td{background:var(--soft)}
+  table.grid th,table.grid td{background:var(--card)}
+  .cell input{color:var(--pri-d)}
+  .sec-title{color:var(--pri-d)} .sec-title::before{background:var(--pri)}
+  .picker-box{background:var(--bg)}
+  .sheet-head{border-color:var(--pri);background:linear-gradient(180deg,var(--pri-l),var(--card))}
+  .sheet-head .hosp,.sheet-head .meta b{color:var(--pri-d)} .sheet-head .title{background:var(--pri)} .sheet-head .emblem{border-color:var(--pri)}
+  .ward-btn{color:var(--pri-d)}
+  @media screen and (max-width:1024px){
+    nav{background:var(--card);display:flex;overflow-x:auto;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav button{flex:1 0 74px}
+    nav button.active{background:var(--pri-l)}
+    nav button.active::before{background:var(--pri)}
+    .themes{order:5}
+  }
+  @media screen and (max-width:640px){ .themes{width:100%;justify-content:center} }
+
   /* ---------- print ---------- */
   @media print{
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -492,7 +632,11 @@
     .tab{animation:none}
     .sheet{border:none;box-shadow:none;padding:0;border-radius:0}
     /* page margin is 0 (hides the browser's URL/title header & footer); this padding is the paper edge and repeats on every printed page */
-    .page,#tab-summary .sheet{padding:9mm 11mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+    .page,#tab-mero .sheet,#tab-watch .sheet{padding:9mm 11mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+    #tab-summary .sheet{padding:0}
+    /* printing a saved order from the archive: only that order is printed */
+    body.print-archive main,body.print-archive .print-only{display:none!important}
+    body.print-archive #archive-print{display:block!important}
     .page{page-break-after:always;break-after:page}
     .page:last-child{page-break-after:auto;break-after:auto}
     .sheet-head{margin-bottom:8px;padding:6px 12px}
@@ -518,32 +662,40 @@
     .signs div{padding-bottom:36px}
 
     /* ---- compact landscape form: aim for ~28 patients and ~25 drugs on one sheet ---- */
-    #form-print .page{padding:6mm 7mm 5mm}
-    #form-print .sheet-head{grid-template-columns:auto 1fr auto;gap:10px;padding:3px 10px;margin-bottom:4px;border-width:1.5px;border-radius:8px}
-    #form-print .sheet-head .emblem{width:28px;height:28px;border-width:1.5px}
-    #form-print .sheet-head .emblem svg{width:17px;height:17px}
-    #form-print .sheet-head .titles{display:flex;align-items:center;justify-content:center;gap:12px}
-    #form-print .sheet-head .hosp{font-size:15px}
-    #form-print .sheet-head .title{font-size:12px;margin:0;padding:2px 12px}
-    #form-print .sheet-head .meta{display:flex;gap:14px;font-size:11.5px;line-height:1.3;padding-inline-start:10px;white-space:nowrap}
-    #form-print table.grid{font-size:10.5px}
-    #form-print table.grid th,#form-print table.grid td{padding:1px 3px;line-height:1.25}
-    #form-print table.grid thead th{font-size:10px}
-    #form-print table.grid td.q{font-size:11.5px}
-    #form-print table.grid .s1{width:1%;min-width:0;padding:1px 2px}
-    #form-print table.grid .s2{width:1%;min-width:0;max-width:none;white-space:nowrap;padding:1px 5px}
-    #form-print table.grid .s3{width:1%;min-width:0;white-space:nowrap}
-    #form-print table.grid th.v{width:auto;min-width:0;padding:3px 1px}
-    #form-print .vt{font-size:10px;max-height:27mm;line-height:1.1;white-space:normal;overflow:visible}
-    #form-print .signs{margin-top:9px;font-size:12px}
-    #form-print .signs div{width:34%;padding:0;border:none;display:flex;align-items:flex-end;gap:6px;text-align:right}
-    #form-print .signs div::after{content:"";flex:1;border-bottom:1px solid #15233a;height:14px}
+    .form-print .page{padding:6mm 7mm 5mm}
+    .form-print .sheet-head{grid-template-columns:auto 1fr auto;gap:10px;padding:3px 10px;margin-bottom:4px;border-width:1.5px;border-radius:8px}
+    .form-print .sheet-head .emblem{width:28px;height:28px;border-width:1.5px}
+    .form-print .sheet-head .emblem svg{width:17px;height:17px}
+    .form-print .sheet-head .titles{display:flex;align-items:center;justify-content:center;gap:12px}
+    .form-print .sheet-head .hosp{font-size:15px}
+    .form-print .sheet-head .title{font-size:12px;margin:0;padding:2px 12px}
+    .form-print .sheet-head .meta{display:flex;gap:14px;font-size:11.5px;line-height:1.3;padding-inline-start:10px;white-space:nowrap}
+    .form-print table.grid{font-size:10.5px}
+    .form-print table.grid th,.form-print table.grid td{padding:1px 3px;line-height:1.25}
+    .form-print table.grid thead th{font-size:10px}
+    .form-print table.grid td.q{font-size:11.5px}
+    .form-print table.grid .s1{width:1%;min-width:0;padding:1px 2px}
+    .form-print table.grid .s2{width:1%;min-width:0;max-width:none;white-space:nowrap;padding:1px 5px}
+    .form-print table.grid .s3{width:1%;min-width:0;white-space:nowrap}
+    .form-print table.grid th.v{width:auto;min-width:0;padding:3px 1px}
+    .form-print .vt{font-size:10px;max-height:27mm;line-height:1.1;white-space:normal;overflow:visible}
+    .form-print .signs{margin-top:9px;font-size:12px}
+    .form-print .signs div{width:34%;padding:0;border:none;display:flex;align-items:flex-end;gap:6px;text-align:right}
+    .form-print .signs div::after{content:"";flex:1;border-bottom:1px solid #15233a;height:14px}
 
     /* ---- signatures always at the bottom of the sheet, even when the table is short ---- */
-    #form-print .page{display:flex;flex-direction:column;min-height:209mm}
-    #form-print .signs{margin-top:auto;padding-top:9px}
-    #tab-summary .sheet{display:flex;flex-direction:column;min-height:296mm}
-    #tab-summary .signs{margin-top:auto;padding-top:22px}
+    .form-print .page{display:flex;flex-direction:column;min-height:209mm}
+    .form-print .signs{margin-top:auto;padding-top:9px}
+    /* ---- the paper order form: one A4 sheet per 22 lines, signatures at the bottom ---- */
+    .rx-page{margin:0;border:none;border-radius:0;padding:9mm 11mm 8mm;min-height:290mm;display:flex;flex-direction:column;
+      page-break-after:always;break-after:page;background:#fff!important;color:#000!important}
+    .rx-page:last-child{page-break-after:auto;break-after:auto}
+    .rx-page *{color:#000!important}
+    table.rx th{background:#fff!important}
+    table.rx th,table.rx td{border-color:#000!important}
+    table.rx tbody tr{height:9mm}
+    .rx-signs{margin-top:auto}
+    .rx-note{display:none}
 
     /* ---- plain white A4, black & white only ---- */
     .sheet,.page{background:#fff!important;color:#000!important}
@@ -558,7 +710,7 @@
     table.grid tfoot td{border-top:1.5px solid #000!important}
     .signs,.signs div{color:#000!important;border-color:#000!important}
     table.sum small,table.grid small{color:#000!important}
-    #form-print .signs div::after{border-color:#000}
+    .form-print .signs div::after{border-color:#000}
   }
 </style>
 </head>
@@ -575,7 +727,11 @@
     <button data-tab="patients" class="active"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>إدخال المرضى</button>
     <button data-tab="form"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>الاستمارة</button>
     <button data-tab="summary"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>الطلبية الكلية</button>
+    <button data-tab="mero"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M8 17h6"/></svg>ميروبينيم</button>
+    <button data-tab="watch"><svg class="i" viewBox="0 0 24 24"><path d="M12 2.7 6.3 9.3a7 7 0 1 0 11.4 0z"/></svg>البومين وكليكسان</button>
+    <button data-tab="archive"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>الأرشيف</button>
     <button data-tab="drugs"><svg class="i" viewBox="0 0 24 24"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z"/><path d="M8.5 8.5l7 7"/></svg>العلاجات والمستلزمات</button>
+    <button data-tab="users" id="nav-users" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>المستخدمون</button>
   </nav>
   <div class="order-info">
     <div class="field"><label>القسم</label>
@@ -586,11 +742,18 @@
     </div>
     <div class="field"><label>التاريخ</label><input type="date" id="date"></div>
   </div>
+  <div class="themes no-print" title="لون البرنامج">
+    <button type="button" data-theme="blue" style="--sw:#2563eb" title="أزرق"></button>
+    <button type="button" data-theme="green" style="--sw:#059669" title="أخضر"></button>
+    <button type="button" data-theme="pink" style="--sw:#db2777" title="وردي"></button>
+    <button type="button" data-theme="gray" style="--sw:#475569" title="رمادي"></button>
+  </div>
 </header>
 
 <main>
 <!-- ============ 1. PATIENTS ============ -->
 <section class="tab active" id="tab-patients">
+  <div class="order-bar" id="order-bar"></div>
   <div class="share-note" id="share-note" hidden></div>
 
   <div class="card">
@@ -626,13 +789,13 @@
     <div class="field"><label>أعمدة العلاجات في الصفحة المطبوعة</label><input type="number" id="per-page" min="3" max="50" style="width:90px"></div>
     <div class="field"><label>عدد المرضى في الصفحة المطبوعة</label><input type="number" id="rows-page" min="3" max="50" style="width:90px"></div>
     <div class="spacer"></div>
-    <button class="btn orange" id="reset-qty" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>طلبية جديدة</button>
+    <button class="btn green finish-btn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>إنهاء الطلبية وحفظها</button>
     <button class="btn danger" id="reset-all" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>مسح كل المرضى</button>
     <button class="btn blue" type="button" data-print="form"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>طباعة</button>
     <button class="btn rose" type="button" data-print="form" data-pdf="1"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>حفظ PDF</button>
   </div>
   <div class="sheet no-print" id="form-screen"></div>
-  <div class="print-only" id="form-print"></div>
+  <div class="print-only form-print" id="form-print"></div>
 </section>
 
 <!-- ============ 3. SUMMARY ============ -->
@@ -641,10 +804,45 @@
     <button class="btn amber" type="button" id="pick-sup-top"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>المستلزمات</button>
     <span style="font-size:13px;color:var(--muted);padding-bottom:9px">اختر المستلزمات واكتب أعدادها؛ يُضاف فقط ما كتبت له عدداً.</span>
     <div class="spacer"></div>
+    <button class="btn green finish-btn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>إنهاء الطلبية وحفظها</button>
     <button class="btn blue" type="button" data-print="summary"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>طباعة</button>
     <button class="btn rose" type="button" data-print="summary" data-pdf="1"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>حفظ PDF</button>
   </div>
   <div class="sheet" id="summary"></div>
+</section>
+
+<!-- ============ MEROPENEM DAYS ============ -->
+<section class="tab" id="tab-mero">
+  <div class="toolbar">
+    <span style="font-size:13px;color:var(--muted);padding-bottom:9px">المرضى الذين في طلبيتهم ميروبينيم، واليوم الذي وصلوا إليه (Day). يُسجَّل اليوم عند "إنهاء الطلبية وحفظها". إذا انقطع أكثر من يومين يبدأ العدّ من Day 1.</span>
+    <div class="spacer"></div>
+    <button class="btn blue" type="button" data-print="mero"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>طباعة</button>
+  </div>
+  <div class="sheet" id="mero"></div>
+</section>
+
+<!-- ============ ALBUMIN / CLEXANE ============ -->
+<section class="tab" id="tab-watch">
+  <div class="toolbar">
+    <span style="font-size:13px;color:var(--muted);padding-bottom:9px">مرضى اليوم الذين لديهم ألبومين أو كليكسان — من الطلبية الحالية وكل طلبيات اليوم المحفوظة (كل الشفتات).</span>
+    <div class="spacer"></div>
+    <button class="btn blue" type="button" data-print="watch"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>طباعة</button>
+  </div>
+  <div class="sheet" id="watch"></div>
+</section>
+
+<!-- ============ ARCHIVE ============ -->
+<section class="tab" id="tab-users">
+  <div class="toolbar"><span style="font-size:13px;color:var(--muted);padding-bottom:9px">طلبات الدخول الجديدة والحسابات الموافَق عليها. اختر الردهات التي يُسمح لكل شخص بالدخول إليها.</span></div>
+  <div id="users"></div>
+</section>
+
+<section class="tab" id="tab-archive">
+  <div class="toolbar">
+    <div class="field"><label>تاريخ الطلبيات</label><input type="date" id="arch-date"></div>
+    <span style="font-size:13px;color:var(--muted);padding-bottom:9px">كل طلبية منتهية محفوظة هنا بأسماء المرضى وعلاجاتهم؛ اطبعها أو احفظها PDF في أي وقت.</span>
+  </div>
+  <div id="archive"></div>
 </section>
 
 <!-- ============ 4. DRUGS & SUPPLIES ============ -->
@@ -662,14 +860,11 @@
             </div>
             <div class="field df-form">
               <label>2. الشكل الدوائي</label>
-              <input type="text" id="d-dform" list="dform-list" placeholder="اختر أو اكتب">
-              <datalist id="dform-list">
-                <option value="Vial">فيال</option><option value="Ampoule">أمبول</option><option value="Tablet">حبوب</option>
-                <option value="Capsule">كبسول</option><option value="Syrup">شراب</option><option value="Suspension">معلق</option>
-                <option value="Drops">قطرة</option><option value="IV Infusion">مغذي وريدي</option><option value="Suppository">تحميلة</option>
-                <option value="Injection">حقنة</option><option value="Nebulizer">بخاخ رذاذ</option><option value="Inhaler">بخاخ</option>
-                <option value="Cream">كريم</option><option value="Ointment">مرهم</option><option value="Sachet">ظرف</option>
-              </datalist>
+              <div class="combo">
+                <input type="text" id="d-dform" class="combo-in" placeholder="اختر من القائمة أو اكتب شكلاً جديداً" autocomplete="off" dir="rtl">
+                <button type="button" class="combo-btn" id="d-dform-btn" tabindex="-1" aria-label="قائمة الأشكال الدوائية">▾</button>
+                <div class="combo-list" id="d-dform-list" hidden></div>
+              </div>
             </div>
             <div class="field df-str">
               <label>3. الجرعة / التركيز</label>
@@ -717,6 +912,8 @@
   </div>
 </section>
 </main>
+<!-- a saved order printed from the archive is rendered here (print only) -->
+<div id="archive-print"><div class="form-print" id="arch-form"></div><div id="arch-sum"></div></div>
 <div id="toast"></div>
 
 <div id="picker" class="picker" hidden>
@@ -760,30 +957,61 @@
       <p class="sub" id="g-loading-text">جارٍ التحميل…</p>
     </div>
 
-    <form data-view="auth" id="g-auth" hidden>
-      <h2 id="g-auth-title">تسجيل الدخول</h2>
+    <form data-view="auth" id="g-auth" hidden novalidate>
+      <h2 id="g-auth-title">إنشاء حساب جديد</h2>
       <p class="sub">نظام طلبية الأدوية</p>
-      <div class="field"><label>البريد الإلكتروني</label>
-        <input type="email" id="g-email" required autocomplete="username" dir="ltr" placeholder="name@example.com"></div>
-      <div class="field"><label>كلمة المرور</label>
-        <input type="password" id="g-pass" required minlength="6" autocomplete="current-password" dir="ltr"></div>
-      <div class="field" id="g-pass2-f" hidden><label>تأكيد كلمة المرور</label>
-        <input type="password" id="g-pass2" minlength="6" autocomplete="new-password" dir="ltr"></div>
-      <button class="btn" type="submit" id="g-submit">دخول</button>
+      <div class="g-tabs" role="tablist">
+        <button type="button" data-mode="signup">أول مرة — حساب جديد</button>
+        <button type="button" data-mode="login">لدي حساب — دخول</button>
+      </div>
+      <div class="field"><label for="g-email">البريد الإلكتروني</label>
+        <input type="email" id="g-email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="name@gmail.com"></div>
+      <div class="field"><label for="g-pass">كلمة المرور <small class="g-hint" id="g-pass-hint">(6 أحرف أو أرقام على الأقل — بالإنجليزي)</small></label>
+        <div class="pw-wrap"><input type="password" id="g-pass" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr">
+          <button type="button" class="pw-eye" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار كلمة المرور">👁</button></div></div>
+      <div class="field" id="g-pass2-f"><label for="g-pass2">أعد كتابة كلمة المرور</label>
+        <div class="pw-wrap"><input type="password" id="g-pass2" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr">
+          <button type="button" class="pw-eye" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار كلمة المرور">👁</button></div></div>
+      <div class="field" id="g-name-f"><label for="g-name">الاسم الثلاثي</label>
+        <input type="text" id="g-name" class="g-rtl" autocomplete="name" placeholder="مثال: علي حسين كاظم"></div>
+      <div class="field" id="g-ward-f"><label for="g-ward">الردهة التي تعمل فيها</label>
+        <select id="g-ward" class="g-select"><option value="">اختر الردهة</option></select></div>
+      <button class="btn" type="submit" id="g-submit">إنشاء الحساب</button>
       <div class="msg" id="g-msg"></div>
-      <div class="switch"><span id="g-switch-text">ليس لديك حساب؟</span> <button type="button" class="link" id="g-switch">إنشاء حساب جديد</button></div>
+      <div class="g-help" id="g-help" hidden>
+        <div id="g-help-text"></div>
+        <button type="button" class="btn sm" data-help="reset">📧 أرسل لي رابط تغيير كلمة المرور</button>
+        <button type="button" class="btn sm ghost" data-help="signup">ليس لدي حساب — إنشاء حساب</button>
+        <button type="button" class="btn sm ghost" data-help="login">لدي حساب — تسجيل الدخول</button>
+      </div>
       <div class="switch" id="g-forgot-row"><button type="button" class="link" id="g-forgot">نسيت كلمة المرور؟</button></div>
     </form>
 
     <div data-view="ward" hidden>
-      <h2>اختر القسم</h2>
-      <p class="sub">تظهر لك مرضى هذا القسم فقط، وتتحدث مباشرة عند كل المستخدمين فيه.</p>
-      <div class="ward-pick">
-        <button type="button" data-ward="الباطنية"><span class="ic">🩺</span>الباطنية</button>
-        <button type="button" data-ward="الجراحة"><span class="ic">🏥</span>الجراحة</button>
-      </div>
+      <h2>اختر الردهة</h2>
+      <p class="sub">تظهر لك مرضى هذه الردهة فقط، وتتحدث مباشرة عند كل المستخدمين فيها.</p>
+      <div class="ward-pick"><!-- filled from WARD_LIST --></div>
+      <p class="sub" id="g-ward-none" hidden>لم يوافق المسؤول على أي ردهة لحسابك بعد.</p>
       <button type="button" class="btn ghost" id="g-ward-cancel" hidden>رجوع</button>
       <div class="gate-user"><span id="g-user"></span><button type="button" class="btn danger sm" id="g-logout">تسجيل الخروج</button></div>
+    </div>
+
+    <form data-view="profile" id="g-profile" hidden>
+      <h2>إكمال بيانات الحساب</h2>
+      <p class="sub">اكتب اسمك الثلاثي واختر ردهتك؛ يُرسل طلبك إلى المسؤول للموافقة.</p>
+      <div class="field"><label>الاسم الثلاثي</label><input type="text" id="g-pname" class="g-rtl" required autocomplete="name" placeholder="مثال: علي حسين كاظم"></div>
+      <div class="field"><label>الردهة التي تعمل فيها</label>
+        <select id="g-pward" class="g-select" required><option value="">اختر الردهة</option></select></div>
+      <button class="btn" type="submit">إرسال الطلب</button>
+      <div class="msg" id="g-pmsg"></div>
+      <div class="gate-user"><span class="g-email"></span><button type="button" class="btn danger sm g-logout-any">تسجيل الخروج</button></div>
+    </form>
+
+    <div data-view="pending" hidden>
+      <h2 id="g-pending-title">بانتظار موافقة المسؤول</h2>
+      <p class="sub" id="g-pending-text" style="line-height:1.9"></p>
+      <button type="button" class="btn amber" id="g-claim" hidden>لا يوجد مسؤول للبرنامج بعد — اجعلني المسؤول</button>
+      <div class="gate-user"><span class="g-email"></span><button type="button" class="btn danger sm g-logout-any">تسجيل الخروج</button></div>
     </div>
 
     <div data-view="error" hidden>
@@ -814,10 +1042,11 @@
 // who can read / write is decided by the Firestore security rules (see firestore.rules).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut }
+import { getAuth, initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut }
   from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, query, where, onSnapshot, writeBatch, serverTimestamp }
+  collection, doc, query, where, onSnapshot, writeBatch, serverTimestamp, runTransaction, arrayUnion, setDoc, getDoc, deleteDoc }
   from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -830,7 +1059,12 @@ const firebaseConfig = {
   measurementId: "G-VZV58738Z6"
 };
 const fbApp = initializeApp(firebaseConfig);
-const auth = getAuth(fbApp);
+// initializeAuth without the popup / redirect helper: it works the same in a browser and in the Android
+// app's WebView (getAuth loads an iframe for Google popups that a WebView may block, which can delay or break
+// the login). The login is kept on the device (IndexedDB, falling back to localStorage).
+let auth;
+try { auth = initializeAuth(fbApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); }
+catch (e) { auth = getAuth(fbApp); }
 // offline cache: the last data stays visible and changes are queued while the network is down
 let db;
 try { db = initializeFirestore(fbApp, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
@@ -845,7 +1079,24 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   const SKEY = 'wardDrugOrder.settings.v1';   // per-device settings: print layout, sort order, manual supplies
   const LEGACY_DONE = 'wardDrugOrder.legacyDone';
   const WARD_LAST = 'wardDrugOrder.lastWard';
-  const WARDS = ['الباطنية', 'الجراحة'];
+  // the wards (main sections). code: used in document ids — never change a code once a ward is in use
+  const WARD_LIST = [
+    { name: 'الباطنية', code: 'med', ic: '🩺' },
+    { name: 'جراحة أصيل', code: 'surgA', ic: '🏥' },
+    { name: 'جراحة بديل', code: 'surgB', ic: '🩹' },
+    { name: 'النسائية', code: 'gyn', ic: '🤰' },
+    { name: 'الخدج', code: 'nicu', ic: '👶' },
+    { name: 'الأطفال', code: 'peds', ic: '🧸' },
+    { name: 'العناية المركزة ICU', code: 'icu', ic: '❤️‍🩹' }
+  ];
+  const WARDS = WARD_LIST.map(w => w.name);
+  {
+    const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    document.querySelector('#gate .ward-pick').innerHTML = WARD_LIST.map(w =>
+      `<button type="button" data-ward="${escH(w.name)}"><span class="ic">${w.ic}</span>${escH(w.name)}</button>`).join('');
+    document.querySelectorAll('#g-ward, #g-pward').forEach(sel =>
+      sel.insertAdjacentHTML('beforeend', WARDS.map(w => `<option>${escH(w)}</option>`).join('')));
+  }
   const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const $ = s => document.querySelector(s);
@@ -941,18 +1192,41 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   //  Firestore
   //  drugs/{id}     — the shared list of ready drugs (one list for every user and ward)
   //  supplies/{id}  — the shared list of supplies (the drugs link to them)
-  //  patients/{id}  — one document per patient: { ward, date: 'YYYY-MM-DD', name, chart, meds, adhoc }
+  //  patients/{id}  — one document per patient of the OPEN order: { ward, date, shift, orderId, name, chart, meds, adhoc }
   //                   meds = [{ drugId, qty }] or [{ drugId, dose }]; adhoc = the hand-written drugs it uses [{ id, name }]
+  //  slots/{med_2026-12-08_am}   — { current: n } = which order of this ward / day / shift is open (1, 2, …)
+  //  orders/{slotId_n}           — { ward, date, shift, n, serial, status: 'closed', snapshot } — the archive
+  //  counters/orders             — { last } = the last serial number given to an order
+  //  mero/{med_<chart>}          — { ward, chart, name, dates: [...] } = the days a patient was ordered Meropenem
   //  Every change goes through save(): the state is compared with what was last read from / written to
   //  Firestore and only the documents that changed are written, in one batch.
   // =====================================================================
-  const session = { user: null, ward: '', date: '' };
+  const WARD_CODE = Object.fromEntries(WARD_LIST.map(w => [w.name, w.code]));
+  const SHIFTS = ['صباحي', 'مسائي', 'ليلي'];
+  const SHIFT_CODE = { 'صباحي': 'am', 'مسائي': 'pm', 'ليلي': 'night' };
+  //  users/{uid}                 — { name (الاسم الثلاثي), email, requestedWard, wards: [...approved], status: pending|approved|rejected, role: user|admin }
+  //  config/bootstrap            — created once, when the first person makes himself the program's admin
+  const session = { user: null, profile: null, ward: '', date: '', shift: '', slotId: '', n: 0, orderId: '', order: null };
+  // ---- who may do what ----
+  const myUid = () => session.user ? session.user.uid : '';
+  const myName = () => (session.profile && session.profile.name) || (session.user && session.user.email) || '';
+  const isAdmin = () => !!(session.profile && session.profile.role === 'admin');
+  // ward manager ("مسؤول الردهة"), appointed by the admin: approves who enters his ward(s)
+  const myManages = () => (session.profile && session.profile.status === 'approved' && session.profile.manages) || [];
+  const isWardMgr = () => myManages().length > 0;
+  const allowedWards = () => isAdmin() ? WARDS : (session.profile && session.profile.status === 'approved' ? WARDS.filter(w => (session.profile.wards || []).includes(w)) : []);
+  // the person responsible for the open order: changes every patient, adds / deletes any name and closes the order
+  const isResp = () => !!(session.order && session.order.responsibleUid && session.order.responsibleUid === myUid());
+  const canManage = () => isAdmin() || isResp();
+  // everybody else changes only the patients they added themselves
+  const canEdit = p => canManage() || (!!p && p.createdByUid === myUid());
   const loaded = { drugs: false, supplies: false, patients: false };   // first snapshot received (cache or server)
   const fromServer = { drugs: false, supplies: false, patients: false }; // confirmed by the server (not only the offline cache)
   const catalog = { drugs: [], supplies: [] };
   let patientAdhoc = [];                       // hand-written drugs found in the patient documents
   const synced = { drugs: new Map(), supplies: new Map(), patients: new Map() }; // id → JSON of the cloud copy
-  let catalogUnsubs = [], patientsUnsub = null;
+  let catalogUnsubs = [], patientsUnsub = null, slotUnsub = null, orderUnsub = null, extraUnsubs = [], archiveUnsub = null;
+  let meroLog = [], dayOrders = [], archiveOrders = [], archiveDate = '';
   const isReady = () => loaded.drugs && loaded.supplies && loaded.patients;
 
   const drugDoc = d => ({
@@ -973,13 +1247,13 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   const supplyDoc = s => ({ name: s.name });
   const medDoc = m => m.dose != null ? { drugId: m.drugId, dose: m.dose } : { drugId: m.drugId, qty: m.qty };
   const patientDoc = p => ({
-    ward: session.ward, date: session.date, name: p.name, chart: p.chart,
+    ward: session.ward, date: session.date, shift: session.shift, orderId: session.orderId, name: p.name, chart: p.chart,
     meds: p.meds.map(medDoc),
     adhoc: p.meds.map(m => drugById(m.drugId)).filter(d => d && d.adhoc).map(d => ({ id: d.id, name: d.name }))
   });
   function patientFromDoc(id, x, adhoc){
     (Array.isArray(x.adhoc) ? x.adhoc : []).forEach(a => { if (a && a.id && !adhoc.has(a.id)) adhoc.set(a.id, { id: a.id, name: String(a.name || ''), form: '', supplies: [], adhoc: true }); });
-    return { id, name: String(x.name || ''), chart: String(x.chart || ''),
+    return { id, name: String(x.name || ''), chart: String(x.chart || ''), createdByUid: x.createdByUid || '', createdByName: x.createdByName || x.createdBy || '',
       meds: (Array.isArray(x.meds) ? x.meds : []).filter(m => m && m.drugId && (m.qty > 0 || m.dose > 0)).map(m => m.dose > 0 ? { drugId: m.drugId, dose: m.dose } : { drugId: m.drugId, qty: m.qty }) };
   }
 
@@ -1000,10 +1274,17 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
       });
       [...map.keys()].forEach(id => { if (!seen.has(id)){ map.delete(id); put(b => b.delete(doc(db, col, id))); } });
     }
-    const stamp = isNew => ({ updatedAt: serverTimestamp(), updatedBy: who, ...(isNew ? { createdAt: serverTimestamp(), createdBy: who } : {}) });
+    const stamp = isNew => ({ updatedAt: serverTimestamp(), updatedBy: myName(),
+      ...(isNew ? { createdAt: serverTimestamp(), createdBy: myName(), createdByName: myName(), createdByUid: myUid() } : {}) });
     diff('drugs', synced.drugs, state.drugs.filter(d => !d.adhoc), drugDoc, stamp);
     diff('supplies', synced.supplies, state.supplies, supplyDoc, stamp);
+    const before = n;
     diff('patients', synced.patients, state.patients, patientDoc, stamp);
+    // the order document is created with its first patient (so empty orders never take a number)
+    if (n > before && !session.order && session.orderId){
+      session.order = {};
+      put(b => b.set(doc(db, 'orders', session.orderId), { ward: session.ward, date: session.date, shift: session.shift, n: session.n, createdAt: serverTimestamp(), createdBy: who }, { merge: true }));
+    }
     if (!n) return;
     batches.forEach(b => b.commit().catch(err => {
       console.error(err);
@@ -1028,6 +1309,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
       : 'خطأ في الاتصال بالسحابة: ' + (err && (err.code || err.message) || err);
   const onSnapErr = err => {
     console.error(err);
+    if (sessionEnding()) return; // a listener of the session that is ending — not an error to show
     if (!isReady()) showGateError(snapErrText(err));
     else toast('⚠ ' + snapErrText(err), 8000);
   };
@@ -1054,11 +1336,69 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     loaded.drugs = loaded.supplies = fromServer.drugs = fromServer.supplies = false;
     catalog.drugs = []; catalog.supplies = [];
   }
-  // patients of the chosen ward on the date in the header (today by default)
+  // the open order of the chosen ward + the date and shift in the header; when someone finishes it,
+  // the slot moves to the next order and every user switches to the new (empty) order automatically
+  function listenSlot(){
+    stopSlot();
+    session.date = dateIn.value; session.shift = shiftSel.value;
+    session.slotId = `${WARD_CODE[session.ward]}_${session.date}_${SHIFT_CODE[session.shift]}`;
+    slotUnsub = onSnapshot(doc(db, 'slots', session.slotId), snap => {
+      const n = snap.exists() && snap.data().current > 0 ? snap.data().current : 1;
+      if (n === session.n) return;
+      const moved = session.n > 0;
+      session.n = n; session.orderId = `${session.slotId}_${n}`; session.order = null;
+      if (editingId) cancelEdit();
+      if (pk) closePicker();
+      listenOrder(); listenPatients();
+      if (moved) toast(`بدأت طلبية جديدة: ${session.shift} — الطلبية ${n} في هذا الشفت.`, 5000);
+    }, onSnapErr);
+    listenDay();
+  }
+  function stopSlot(){
+    if (slotUnsub) slotUnsub(); if (orderUnsub) orderUnsub(); if (dayUnsub) dayUnsub();
+    slotUnsub = orderUnsub = dayUnsub = null; dayOrders = [];
+    session.n = 0; session.orderId = ''; session.order = null;
+    stopPatients();
+  }
+  function listenOrder(){
+    if (orderUnsub) orderUnsub();
+    orderUnsub = onSnapshot(doc(db, 'orders', session.orderId), snap => {
+      session.order = snap.exists() ? snap.data() : null;
+      scheduleRender();
+    }, onSnapErr);
+  }
+  // Meropenem log of the ward, the orders of the working day (Albumin / Clexane tab) and the archive day
+  function listenExtras(){
+    stopExtras();
+    extraUnsubs.push(onSnapshot(query(collection(db, 'mero'), where('ward', '==', session.ward)), snap => {
+      meroLog = snap.docs.map(s => s.data()); scheduleRender();
+    }, onSnapErr));
+    listenArchive(archiveDate || dateIn.value);
+  }
+  let dayUnsub = null;
+  function listenDay(){
+    if (dayUnsub) dayUnsub();
+    dayUnsub = onSnapshot(query(collection(db, 'orders'), where('ward', '==', session.ward), where('date', '==', session.date)), snap => {
+      dayOrders = snap.docs.map(s => ({ id: s.id, ...s.data() })); scheduleRender();
+    }, onSnapErr);
+  }
+  function listenArchive(date){
+    if (archiveUnsub) archiveUnsub();
+    archiveDate = date; archiveOrders = [];
+    archiveUnsub = onSnapshot(query(collection(db, 'orders'), where('ward', '==', session.ward), where('date', '==', date)), snap => {
+      archiveOrders = snap.docs.map(s => ({ id: s.id, ...s.data() })); scheduleRender();
+    }, onSnapErr);
+  }
+  function stopExtras(){
+    extraUnsubs.forEach(u => u()); extraUnsubs = [];
+    if (archiveUnsub) archiveUnsub();
+    archiveUnsub = null;
+    meroLog = []; archiveOrders = [];
+  }
+  // patients of the open order
   function listenPatients(){
     stopPatients();
-    session.date = dateIn.value;
-    const q = query(collection(db, 'patients'), where('ward', '==', session.ward), where('date', '==', session.date));
+    const q = query(collection(db, 'patients'), where('ward', '==', session.ward), where('orderId', '==', session.orderId));
     patientsUnsub = onSnapshot(q, { includeMetadataChanges: true }, snap => {
       fromServer.patients = fromServer.patients || !snap.metadata.fromCache;
       if (loaded.patients && !snap.docChanges().length) return afterSnapshot(false);
@@ -1076,7 +1416,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     state.patients = []; patientAdhoc = []; synced.patients = new Map();
     rebuildDrugs();
   }
-  let seeded = false, legacyAsked = false;
+  let seeded = false, legacyAsked = false, formsArabized = false;
   function afterSnapshot(changed){
     if (!isReady()) return;
     if (gateView === 'loading' && !gate.hidden) gate.hidden = true;
@@ -1087,6 +1427,11 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
         importCatalog(legacy && legacy.drugs.some(d => !d.adhoc) ? legacy : freshState());
         save(); changed = true;
       }
+    }
+    // dosage forms in Arabic: convert the English forms of the shared list once (same result on every device)
+    if (seeded && !formsArabized){
+      formsArabized = true;
+      if (arabizeForms()){ save(); changed = true; }
     }
     // patients saved on this device by the old (offline) version: offer to move them to this ward / day once
     if (!legacyAsked && seeded && fromServer.patients && legacy){
@@ -1139,7 +1484,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
         if (meds.some(x => x.drugId === d.id)) return;
         meds.push(m.dose != null ? { drugId: d.id, dose: m.dose } : { drugId: d.id, qty: m.qty });
       });
-      state.patients.push({ id: uid(), name: p.name, chart: String(p.chart), meds });
+      state.patients.push({ id: uid(), name: p.name, chart: String(p.chart), meds, createdByUid: myUid(), createdByName: myName() });
       added++;
     });
     return added;
@@ -1307,17 +1652,18 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     document.title = w ? `استمارة طلبية الأدوية - ردهة ${w}` : 'استمارة طلبية الأدوية';
   };
   updateAppSub();
-  shiftSel.addEventListener('change', () => { renderForm(); renderSummary(); });
-  // another date = the patients of that day (new patients are saved under the date shown here)
-  dateIn.addEventListener('change', () => {
+  // another date or shift = the open order of that day / shift (new patients are saved there)
+  function onSlotChange(){
     if (!dateIn.value){ dateIn.value = session.date; return; }
-    if (session.user && session.ward && dateIn.value !== session.date){
+    if (session.user && session.ward && (dateIn.value !== session.date || shiftSel.value !== session.shift)){
       if (editingId) cancelEdit();
-      listenPatients();
-      if (!loaded.patients) showGate('loading', `جارٍ تحميل مرضى ${fmtDate()}…`);
+      listenSlot();
+      if (!loaded.patients) showGate('loading', `جارٍ تحميل طلبية ${shiftSel.value} — ${fmtDate()}…`);
     }
     renderAll();
-  });
+  }
+  shiftSel.addEventListener('change', onSlotChange);
+  dateIn.addEventListener('change', onSlotChange);
 
   // ---------- login / sign-up / ward choice ----------
   const gate = $('#gate');
@@ -1342,20 +1688,64 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     showGate('error');
   }
   showGate('loading'); // also covers the wait for the saved login to be restored
-  $('#g-err-logout').addEventListener('click', () => signOut(auth));
-  let authMode = 'login';
-  function setAuthMode(m){
+  $('#g-err-logout').addEventListener('click', () => logout());
+  // ---- login / sign-up ----
+  // Problems this guards against (phones): the keyboard capitalising or auto-correcting, Arabic digits ٠١٢ typed
+  // instead of 012, stray spaces, a sign-up that succeeded although the screen showed an error (weak network),
+  // and pressing "sign-up" again with an email that already has an account.
+  const LAST_EMAIL = 'wardDrugOrder.lastEmail', PENDING_SIGNUP = 'wardDrugOrder.pendingSignup';
+  let authMode = 'signup';
+  const normEmail = s => String(s || '').replace(/\s+/g, '').toLowerCase();
+  const emailOk = e => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e) && !/[؀-ۿ]/.test(e);
+  const latinDigits = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const BAD_CRED = new Set(['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials', 'auth/user-not-found']);
+  function setAuthMode(m, keepMsg){
     authMode = m;
     const su = m === 'signup';
     $('#g-auth-title').textContent = su ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
-    $('#g-submit').textContent = su ? 'إنشاء الحساب' : 'دخول';
-    $('#g-pass2-f').hidden = !su; $('#g-pass2').required = su;
-    $('#g-pass').setAttribute('autocomplete', su ? 'new-password' : 'current-password');
-    $('#g-switch-text').textContent = su ? 'لديك حساب؟' : 'ليس لديك حساب؟';
-    $('#g-switch').textContent = su ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+    $('#g-submit').textContent = su ? 'إنشاء الحساب والدخول' : 'دخول';
+    gate.querySelectorAll('.g-tabs [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    ['#g-pass2-f', '#g-name-f', '#g-ward-f', '#g-pass-hint'].forEach(s => { $(s).hidden = !su; });
+    // sign-up: the password is shown while typed and the phone's password manager is kept out — Chrome / Android
+    // otherwise offer (or silently fill) a generated "strong password" nobody knows, and the next login fails
+    ['#g-pass', '#g-pass2'].forEach(s => { $(s).type = su ? 'text' : 'password'; $(s).setAttribute('autocomplete', su ? 'off' : 'current-password'); });
+    gate.querySelectorAll('.pw-eye').forEach(x => x.classList.toggle('on', su));
     $('#g-forgot-row').hidden = su;
-    $('#g-msg').textContent = '';
+    if (!keepMsg){ $('#g-msg').textContent = ''; $('#g-help').hidden = true; }
   }
+  // a box under the button that says what went wrong and offers the next step
+  function authHelp(text, actions){
+    $('#g-help-text').innerHTML = text;
+    gate.querySelectorAll('#g-help [data-help]').forEach(b => { b.hidden = !actions.includes(b.dataset.help); });
+    $('#g-help').hidden = false;
+  }
+  // sign in, also trying the password with Arabic digits turned into 0-9 and without stray spaces
+  // (an account made earlier on another keyboard still opens)
+  async function signInTolerant(email, raw){
+    const tries = [...new Set([raw, latinDigits(raw), raw.trim(), latinDigits(raw.trim())])].filter(p => p.length >= 6);
+    let last = { code: 'auth/invalid-credential' };
+    for (const p of tries){
+      try{ return await signInWithEmailAndPassword(auth, email, p); }
+      catch(err){ last = err; if (!BAD_CRED.has(err.code)) throw err; }
+    }
+    throw last;
+  }
+  function savePendingSignup(s){ pendingSignup = s; lsSet(PENDING_SIGNUP, s ? JSON.stringify(s) : ''); }
+  // name + ward typed on the sign-up form of THIS email (kept on the phone until the profile is saved)
+  function takePendingSignup(email){
+    let s = pendingSignup;
+    if (!s){ try{ s = JSON.parse(lsGet(PENDING_SIGNUP) || 'null'); }catch(e){ s = null; } }
+    return s && s.email === normEmail(email) ? s : null;
+  }
+  // الاسم الثلاثي: at least three words, letters only
+  const tripleName = s => String(s || '').trim().replace(/\s+/g, ' ');
+  const nameError = s => {
+    const n = tripleName(s);
+    if (/[0-9٠-٩]/.test(n) || !/\p{L}/u.test(n)) return '⚠ الاسم يجب أن يكون أحرفاً فقط.';
+    if (n.split(' ').length < 3) return '⚠ اكتب اسمك الثلاثي (ثلاثة أسماء على الأقل).';
+    return '';
+  };
+  let pendingSignup = null; // name + ward typed on the sign-up form, saved as soon as the account exists
   const AUTH_ERR = {
     'auth/invalid-credential': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
     'auth/wrong-password': 'كلمة المرور غير صحيحة.',
@@ -1364,46 +1754,211 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     'auth/email-already-in-use': 'هذا البريد مسجل مسبقاً — سجّل الدخول بدلاً من ذلك.',
     'auth/weak-password': 'كلمة المرور ضعيفة: 6 أحرف أو أرقام على الأقل.',
     'auth/missing-password': 'اكتب كلمة المرور.',
-    'auth/too-many-requests': 'محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.',
+    'auth/too-many-requests': 'أوقف Firebase الدخول لهذا الحساب مؤقتاً بسبب كثرة المحاولات الخاطئة. انتظر 15 دقيقة، أو اضغط "نسيت كلمة المرور؟" لتغييرها والدخول فوراً.',
     'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت.',
     'auth/operation-not-allowed': 'تسجيل الدخول بالبريد غير مفعّل في مشروع Firebase.',
-    'auth/user-disabled': 'هذا الحساب موقوف.'
+    'auth/user-disabled': 'هذا الحساب موقوف.',
+    'auth/missing-email': 'اكتب البريد الإلكتروني.',
+    'auth/internal-error': 'خطأ مؤقت في الاتصال — حاول مرة أخرى.'
   };
   const authError = err => '⚠ ' + (AUTH_ERR[err && err.code] || (err && err.message) || 'حدث خطأ.');
-  $('#g-switch').addEventListener('click', () => setAuthMode(authMode === 'login' ? 'signup' : 'login'));
+  gate.querySelector('.g-tabs').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setAuthMode(b.dataset.mode); });
+  gate.querySelectorAll('.pw-eye').forEach(eye => eye.addEventListener('click', () => {
+    const show = $('#g-pass').type === 'password';
+    ['#g-pass', '#g-pass2'].forEach(s => { $(s).type = show ? 'text' : 'password'; });
+    gate.querySelectorAll('.pw-eye').forEach(x => x.classList.toggle('on', show));
+  }));
+  // the email is checked and cleaned the moment it is left (spaces / capitals removed)
+  $('#g-email').addEventListener('change', () => { $('#g-email').value = normEmail($('#g-email').value); });
+  let authBusy = false;
   $('#g-auth').addEventListener('submit', async e => {
     e.preventDefault();
-    const email = $('#g-email').value.trim(), pass = $('#g-pass').value, msg = $('#g-msg'), btn = $('#g-submit');
-    if (authMode === 'signup' && pass !== $('#g-pass2').value) return setMsg(msg, '⚠ كلمتا المرور غير متطابقتين.');
-    btn.disabled = true; setMsg(msg, authMode === 'signup' ? 'جارٍ إنشاء الحساب…' : 'جارٍ الدخول…', true);
+    if (authBusy) return;
+    const msg = $('#g-msg'), btn = $('#g-submit');
+    $('#g-help').hidden = true;
+    const email = normEmail($('#g-email').value); $('#g-email').value = email;
+    const raw = $('#g-pass').value;
+    if (!email) return setMsg(msg, '⚠ اكتب البريد الإلكتروني.');
+    if (!emailOk(email)) return setMsg(msg, '⚠ البريد الإلكتروني غير صحيح — اكتبه بالإنجليزي مثل: name@gmail.com');
+    if (!raw) return setMsg(msg, '⚠ اكتب كلمة المرور.');
+    let pass = raw;
+    if (authMode === 'signup'){
+      pass = latinDigits(raw);
+      if (pass !== pass.trim()) return setMsg(msg, '⚠ لا تضع مسافة في بداية أو نهاية كلمة المرور.');
+      if (pass.length < 6) return setMsg(msg, '⚠ كلمة المرور قصيرة: 6 أحرف أو أرقام على الأقل.');
+      if (/[؀-ۿ]/.test(pass)) return setMsg(msg, '⚠ اكتب كلمة المرور بالأحرف الإنجليزية أو الأرقام فقط (ليس بالعربي) حتى لا تختلف عند تغيير الكيبورد.');
+      if (pass !== latinDigits($('#g-pass2').value)) return setMsg(msg, '⚠ كلمتا المرور غير متطابقتين — اضغط 👁 لترى ما كتبت.');
+      const ne = nameError($('#g-name').value); if (ne) return setMsg(msg, ne);
+      if (!WARDS.includes($('#g-ward').value)) return setMsg(msg, '⚠ اختر الردهة التي تعمل فيها.');
+    }
+    authBusy = true; btn.disabled = true;
+    setMsg(msg, authMode === 'signup' ? 'جارٍ إنشاء الحساب…' : 'جارٍ الدخول…', true);
     try{
-      if (authMode === 'signup') await createUserWithEmailAndPassword(auth, email, pass);
-      else await signInWithEmailAndPassword(auth, email, pass);
+      if (authMode === 'signup'){
+        savePendingSignup({ email, name: tripleName($('#g-name').value), ward: $('#g-ward').value });
+        try{ await createUserWithEmailAndPassword(auth, email, pass); }
+        catch(err){
+          if (err.code !== 'auth/email-already-in-use') throw err;
+          // the email already has an account (often: an earlier attempt DID succeed) → just sign in with this password
+          setMsg(msg, 'هذا البريد له حساب سابق — جارٍ الدخول إليه…', true);
+          try{ await signInTolerant(email, raw); }
+          catch(err2){
+            if (!BAD_CRED.has(err2.code)) throw err2;
+            setAuthMode('login', true);
+            setMsg(msg, '⚠ هذا البريد مسجّل مسبقاً، لكن بكلمة مرور مختلفة عن التي كتبتها الآن.');
+            authHelp('ربما أُنشئ الحساب في محاولة سابقة وكُتبت كلمة المرور بشكل مختلف.<br><b>الحل:</b> اضغط الزر أدناه، ستصلك رسالة على بريدك (تفقد <b>Spam / غير الهام</b>)، افتح الرابط وضع كلمة مرور جديدة، ثم ارجع وسجّل الدخول بها.', ['reset']);
+            return;
+          }
+        }
+      } else {
+        try{ await signInTolerant(email, raw); }
+        catch(err){
+          if (!BAD_CRED.has(err.code)) throw err;
+          setMsg(msg, '⚠ البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+          authHelp('• اضغط 👁 وتأكد من كلمة المرور (حرف كبير في البداية؟ الكيبورد عربي؟).<br>• نسيتها؟ اضغط الزر أدناه وستصلك رسالة لتغييرها (تفقد <b>Spam</b>).<br>• أول مرة تستخدم البرنامج؟ أنشئ حساباً جديداً.', ['reset', 'signup']);
+          return;
+        }
+      }
       msg.textContent = ''; $('#g-pass').value = ''; $('#g-pass2').value = '';
-    }catch(err){ setMsg(msg, authError(err)); }
-    finally{ btn.disabled = false; }
+    }catch(err){ console.error(err); setMsg(msg, authError(err)); }
+    finally{ authBusy = false; btn.disabled = false; }
   });
-  $('#g-forgot').addEventListener('click', async () => {
-    const email = $('#g-email').value.trim(), msg = $('#g-msg');
-    if (!email){ setMsg(msg, 'اكتب بريدك الإلكتروني أولاً ثم اضغط "نسيت كلمة المرور".'); $('#g-email').focus(); return; }
-    try{ await sendPasswordResetEmail(auth, email); setMsg(msg, '✓ أُرسل رابط تغيير كلمة المرور إلى بريدك.', true); }
-    catch(err){ setMsg(msg, authError(err)); }
+  async function sendReset(){
+    const email = normEmail($('#g-email').value), msg = $('#g-msg');
+    if (!emailOk(email)){ setMsg(msg, '⚠ اكتب بريدك الإلكتروني الصحيح أولاً، ثم اضغط "نسيت كلمة المرور".'); $('#g-email').focus(); return; }
+    try{
+      await sendPasswordResetEmail(auth, email);
+      setAuthMode('login', true);
+      setMsg(msg, `✓ أُرسل رابط تغيير كلمة المرور إلى ${email}`, true);
+      authHelp('افتح بريدك (وتفقد مجلد <b>Spam / البريد غير الهام</b>)، اضغط الرابط وضع كلمة مرور جديدة — يفضّل أرقاماً بالإنجليزي — ثم ارجع هنا وسجّل الدخول بها.', []);
+    }catch(err){ setMsg(msg, authError(err)); }
+  }
+  $('#g-forgot').addEventListener('click', sendReset);
+  $('#g-help').addEventListener('click', e => {
+    const b = e.target.closest('[data-help]'); if (!b) return;
+    if (b.dataset.help === 'reset') sendReset();
+    else setAuthMode(b.dataset.help);
   });
   function showWardPick(){
-    $('#g-user').textContent = session.user ? (session.user.email || '') : '';
-    const last = session.ward || lsGet(WARD_LAST);
-    gate.querySelectorAll('[data-ward]').forEach(b => b.classList.toggle('last', b.dataset.ward === last));
+    $('#g-user').textContent = myName() + (isAdmin() ? ' — المسؤول' : '');
+    const last = session.ward || lsGet(WARD_LAST), ok = allowedWards();
+    gate.querySelectorAll('[data-ward]').forEach(b => { b.classList.toggle('last', b.dataset.ward === last); b.hidden = !ok.includes(b.dataset.ward); });
+    $('#g-ward-none').hidden = ok.length > 0 && (isAdmin() || !((session.profile || {}).wardsPending || []).length);
     $('#g-ward-cancel').hidden = !session.ward;
     showGate('ward');
   }
+  // ---- account: profile (triple name + ward), admin approval ----
+  let profileUnsub = null, usersUnsub = null, allUsers = [], profileSaving = false, deletedNotice = false;
+  function listenProfile(){
+    if (profileUnsub) profileUnsub();
+    session.profile = null;
+    let hadProfile = false;
+    profileUnsub = onSnapshot(doc(db, 'users', myUid()), snap => {
+      session.profile = snap.exists() ? snap.data() : null;
+      // the admin / ward manager deleted this account while it was open → out, with the reason on the login screen
+      if (hadProfile && !session.profile && !snap.metadata.hasPendingWrites){ deletedNotice = true; logout(); return; }
+      hadProfile = !!session.profile;
+      routeProfile();
+    }, err => { console.error(err); if (!sessionEnding()) showGateError(snapErrText(err)); });
+  }
+  async function createProfile(name, ward){
+    await setDoc(doc(db, 'users', myUid()), { name, email: session.user.email || '', requestedWard: ward, wards: [], status: 'pending', role: 'user', createdAt: serverTimestamp() });
+  }
+  function leaveWard(){
+    stopSlot(); stopExtras(); stopCatalog(); rebuildDrugs();
+    session.ward = ''; state.ward = '';
+    if (pk) closePicker();
+    updateAppSub(); renderAll();
+  }
+  async function routeProfile(){
+    gate.querySelectorAll('.g-email').forEach(el => el.textContent = session.user ? session.user.email : '');
+    $('#nav-users').hidden = !isAdmin() && !isWardMgr();
+    if (document.querySelector('#tab-users.active') && $('#nav-users').hidden) showTab('patients');
+    listenUsers();
+    const p = session.profile;
+    if (!p){
+      // a new account: save the name / ward typed on the sign-up form (kept on the phone, so it survives
+      // a closed app or a lost connection); an older account fills them in now
+      const s = takePendingSignup(session.user.email);
+      if (s && profileSaving) return; // being saved right now
+      if (s){
+        profileSaving = true;
+        try{ await createProfile(s.name, s.ward); return; }
+        catch(err){ console.error(err); }
+        finally{ profileSaving = false; }
+      }
+      if (session.ward) leaveWard();
+      if (s){ $('#g-pname').value = s.name; $('#g-pward').value = s.ward; }
+      $('#g-pmsg').textContent = '';
+      return showGate('profile');
+    }
+    if (pendingSignup || lsGet(PENDING_SIGNUP)) savePendingSignup(null);
+    if (isAdmin() || p.status === 'approved'){
+      const ok = allowedWards(), waiting = isAdmin() ? [] : (p.wardsPending || []);
+      // the admin approved, the ward manager has not yet → wait (opens by itself once he approves)
+      if (!ok.length && waiting.length){
+        if (session.ward) leaveWard();
+        $('#g-pending-title').textContent = 'بانتظار موافقة مسؤول الردهة';
+        $('#g-pending-text').innerHTML = `<b>${esc(p.name)}</b><br>✓ وافق مدير البرنامج على حسابك.<br>⏳ بانتظار موافقة مسؤول ردهة <b>${waiting.map(esc).join('، ')}</b>.<br>تُفتح لك البيانات تلقائياً بعد موافقته — لا حاجة لإعادة الدخول.`;
+        $('#g-claim').hidden = true;
+        return showGate('pending');
+      }
+      $('#g-ward-none').textContent = waiting.length ? `⏳ بانتظار موافقة مسؤول ردهة: ${waiting.join('، ')}` : 'لم يوافق المسؤول على أي ردهة لحسابك بعد.';
+      if (session.ward && !ok.includes(session.ward)){ leaveWard(); toast('أُلغيت صلاحيتك على هذه الردهة.'); }
+      if (!session.ward && (gate.hidden || gateView !== 'ward')) showWardPick();
+      renderAll();
+      return;
+    }
+    // waiting for the admin, or refused
+    if (session.ward) leaveWard();
+    $('#g-pending-title').textContent = p.status === 'rejected' ? 'لم تتم الموافقة على الحساب' : 'بانتظار موافقة المسؤول';
+    $('#g-pending-text').innerHTML = p.status === 'rejected'
+      ? `رفض المسؤول طلب الدخول لهذا الحساب.<br>للاستفسار راجع مسؤول البرنامج.`
+      : `<b>${esc(p.name)}</b><br>طلبت الدخول إلى ردهة <b>${esc(p.requestedWard || '')}</b>.<br>تُفتح لك البيانات تلقائياً بعد أن يوافق المسؤول — لا حاجة لإعادة الدخول.`;
+    $('#g-claim').hidden = true;
+    showGate('pending');
+    // first use of the program: nobody is admin yet → the first person can make himself the admin
+    try{ const b = await getDoc(doc(db, 'config', 'bootstrap')); $('#g-claim').hidden = b.exists(); }catch(e){ $('#g-claim').hidden = true; }
+  }
+  $('#g-profile').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#g-pmsg'), ne = nameError($('#g-pname').value);
+    if (ne) return setMsg(msg, ne);
+    if (!WARDS.includes($('#g-pward').value)) return setMsg(msg, '⚠ اختر الردهة التي تعمل فيها.');
+    try{ setMsg(msg, 'جارٍ الإرسال…', true); await createProfile(tripleName($('#g-pname').value), $('#g-pward').value); }
+    catch(err){ setMsg(msg, '⚠ تعذر الإرسال: ' + (err.code || err.message)); }
+  });
+  $('#g-claim').addEventListener('click', async () => {
+    if (!confirm('ستصبح مسؤول البرنامج: توافق على الحسابات الجديدة وتحدد ردهاتها، ولك كل الصلاحيات. متابعة؟')) return;
+    try{
+      const b = writeBatch(db), p = session.profile || {};
+      b.set(doc(db, 'users', myUid()), { name: p.name || session.user.email, email: session.user.email || '', requestedWard: p.requestedWard || '', wards: WARDS, status: 'approved', role: 'admin', approvedAt: serverTimestamp() }, { merge: true });
+      b.set(doc(db, 'config', 'bootstrap'), { uid: myUid(), at: serverTimestamp() });
+      await b.commit();
+      toast('✓ أصبحت مسؤول البرنامج.');
+    }catch(err){ console.error(err); toast('⚠ تعذر ذلك — ربما سبقك شخص آخر وأصبح المسؤول.', 6000); $('#g-claim').hidden = true; }
+  });
+  gate.addEventListener('click', e => { if (e.target.closest('.g-logout-any')) logout(); });
+  // admin: every account; others: the members of their ward (to choose the person responsible for an order)
+  function listenUsers(){
+    if (usersUnsub) usersUnsub();
+    usersUnsub = null; allUsers = [];
+    if (!session.profile) return;
+    const q = isAdmin() || isWardMgr() ? collection(db, 'users')
+      : session.ward && allowedWards().length ? query(collection(db, 'users'), where('wards', 'array-contains', session.ward)) : null;
+    if (!q) return;
+    usersUnsub = onSnapshot(q, snap => { allUsers = snap.docs.map(s => ({ uid: s.id, ...s.data() })); scheduleRender(); }, err => console.error(err));
+  }
+  const wardMembers = () => allUsers.filter(u => u.role === 'admin' || (u.status === 'approved' && (u.wards || []).includes(session.ward)))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar'));
   function chooseWard(w){
-    if (!WARDS.includes(w)) return;
+    if (!allowedWards().includes(w)) return;
     lsSet(WARD_LAST, w);
     const changed = w !== session.ward;
     session.ward = w; state.ward = w;
     updateAppSub();
     if (!catalogUnsubs.length) listenCatalog();
-    if (changed || !patientsUnsub){ if (editingId) cancelEdit(); listenPatients(); }
+    if (changed || !slotUnsub){ if (editingId) cancelEdit(); listenSlot(); listenExtras(); if (!isAdmin() && !isWardMgr()) listenUsers(); }
     if (isReady()) gate.hidden = true;
     else showGate('loading', `جارٍ تحميل بيانات قسم ${w}…`);
     renderAll();
@@ -1411,26 +1966,60 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   gate.querySelector('.ward-pick').addEventListener('click', e => { const b = e.target.closest('[data-ward]'); if (b) chooseWard(b.dataset.ward); });
   $('#g-ward-cancel').addEventListener('click', () => { gate.hidden = true; });
   $('#ward-btn').addEventListener('click', showWardPick);
-  $('#g-logout').addEventListener('click', () => { if (confirm('تسجيل الخروج من الحساب؟')) signOut(auth); });
+  $('#g-logout').addEventListener('click', () => { if (confirm('تسجيل الخروج من الحساب؟')) logout(); });
+  // sign out cleanly: first stop every live list (otherwise they fail with "no permission" a moment after the
+  // sign-out and that error covered the login screen), then sign out
+  let signingOut = false;
+  // signed out (or signing out): errors of the old listeners are expected, not shown
+  function sessionEnding(){ return signingOut || !session.user || auth.currentUser === null; }
+  function stopAllListeners(){
+    if (profileUnsub) profileUnsub(); if (usersUnsub) usersUnsub();
+    profileUnsub = usersUnsub = null;
+    stopSlot(); stopExtras(); stopCatalog();
+  }
+  async function logout(){
+    if (signingOut) return;
+    signingOut = true;
+    try{ stopAllListeners(); await signOut(auth); }
+    catch(err){ console.error(err); }
+    finally{ signingOut = false; }
+  }
   onAuthStateChanged(auth, user => {
     session.user = user;
-    if (user){ showWardPick(); return; }
+    if (user){ if (user.email) lsSet(LAST_EMAIL, normEmail(user.email)); showGate('loading', 'جارٍ التحقق من الحساب…'); listenProfile(); return; }
     // signed out: stop the live lists and clear everything from the screen
-    stopPatients(); stopCatalog(); rebuildDrugs();
+    stopAllListeners(); session.profile = null; allUsers = [];
+    $('#nav-users').hidden = true;
+    if (document.querySelector('#tab-users.active')) showTab('patients');
+    rebuildDrugs();
     session.ward = ''; state.ward = ''; seeded = false; legacyAsked = false;
+    $('#g-pass').value = ''; $('#g-pass2').value = ''; $('#g-help').hidden = true;
     if (pk) closePicker();
     updateAppSub(); renderAll();
-    setAuthMode('login');
+    // first time on this phone → "new account"; somebody already signed in here before → "login", email filled in
+    const last = lsGet(LAST_EMAIL);
+    if (last && !$('#g-email').value) $('#g-email').value = last;
+    setAuthMode(last ? 'login' : 'signup');
+    if (deletedNotice){ deletedNotice = false; setMsg($('#g-msg'), '⚠ حذف المسؤول هذا الحساب من البرنامج. للدخول مرة أخرى سجّل الدخول وأرسل طلباً جديداً.'); }
     showGate('auth');
   });
 
+  // what the printed sheets show: the open order, or (while printing from the archive) a saved order
+  let printMeta = null;
+  const isoToDmy = iso => { const [y, m, d] = String(iso || '').split('-'); return y ? `${d}/${m}/${y}` : ''; };
+  function sheetMeta(){
+    if (printMeta) return printMeta;
+    return { date: fmtDate(), shift: session.shift || shiftSel.value, serial: session.order && session.order.serial, n: session.n };
+  }
   function sheetHead(title, extra = ''){
+    const m = sheetMeta();
     return `<div class="sheet-head">
       <div class="emblem">${ICON.emblem}</div>
       <div class="titles"><div class="hosp">مستشفى السلام التعليمي</div><div class="title">${title}</div></div>
       <div class="meta">
-        <div>الشفت: <b>${esc(shiftSel.value)}</b></div>
-        <div>التاريخ: <b>${fmtDate()}</b></div>
+        <div>رقم الطلبية: <b>${m.serial ? esc(m.serial) : '—'}</b></div>
+        <div>الشفت: <b>${esc(m.shift)}</b></div>
+        <div>التاريخ: <b>${esc(m.date)}</b></div>
         ${extra}
       </div>
     </div>`;
@@ -1661,6 +2250,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     if (editingId){
       const p = patientById(editingId);
       if (!p){ cancelEdit(); return setMsg(pfMsg, '⚠ هذا المريض حذفه مستخدم آخر.'); }
+      if (!canEdit(p)){ cancelEdit(); return setMsg(pfMsg, '🔒 يعدّل هذا المريض من أضافه أو مسؤول الطلبية.'); }
       p.name = name; p.chart = chart;
       setMsg(pfMsg, 'تم حفظ التعديل.', true);
       cancelEdit();
@@ -1684,7 +2274,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     });
     function addPatient(meds){
       if (state.patients.some(p => normChart(p.chart) === normChart(chart))) return setMsg(pfMsg, `⚠ رقم الطبلة ${chart} مسجل مسبقاً.`);
-      state.patients.push({ id: uid(), name, chart, meds });
+      state.patients.push({ id: uid(), name, chart, meds, createdByUid: myUid(), createdByName: myName() });
       save();
       setMsg(pfMsg, meds.length
         ? `✓ تمت إضافة المريض ${name} مع ${meds.length} علاج${suppliesNote(meds)}`
@@ -1723,6 +2313,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   restrictInput($('#p-name'), onlyLetters, '⚠ اسم المريض: يُسمح بالأحرف فقط، بدون أرقام.');
 
   function renderPatients(){
+    renderOrderBar();
     renderShareNote();
     const q = normChart($('#p-search').value);
     const list = sortedPatients().filter(p => !q || normChart(p.name).includes(q) || normChart(p.chart).includes(q));
@@ -1730,25 +2321,26 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     if (!state.patients.length){ box.innerHTML = `<div class="card">${emptyBox('لا يوجد مرضى بعد. أضف أول مريض من الأعلى.')}</div>`; return; }
     if (!list.length){ box.innerHTML = `<div class="card">${emptyBox('لا توجد نتائج مطابقة للبحث.')}</div>`; return; }
     box.innerHTML = list.map(p => {
-      const sups = patientSupplies(p);
+      const sups = patientSupplies(p), can = canEdit(p);
       return `
-      <div class="patient" data-pid="${p.id}">
+      <div class="patient${can ? '' : ' locked'}" data-pid="${p.id}">
         <div class="patient-head">
           <span class="avatar" title="رقم الطبلة">${esc(p.chart)}</span>
-          <div class="grow"><div class="name">${esc(p.name)}</div><div class="sub">رقم الطبلة: ${esc(p.chart)} · ${p.meds.length} علاج</div></div>
-          <button class="btn ghost sm icon" data-act="edit-p" title="تعديل">${ICON.edit}</button>
-          <button class="btn danger sm icon" data-act="del-p" title="حذف">${ICON.trash}</button>
+          <div class="grow"><div class="name">${esc(p.name)}</div><div class="sub">رقم الطبلة: ${esc(p.chart)} · ${p.meds.length} علاج${p.createdByName ? ` · أضافه: ${esc(p.createdByName)}` : ''}</div></div>
+          ${can ? `<button class="btn ghost sm icon" data-act="edit-p" title="تعديل">${ICON.edit}</button>
+          <button class="btn danger sm icon" data-act="del-p" title="حذف">${ICON.trash}</button>` : '<span class="lock-tag" title="يعدّله من أضافه أو مسؤول الطلبية">🔒</span>'}
         </div>
         <div class="patient-body">
           ${p.meds.length ? `<table class="meds"><thead><tr><th>العلاج</th><th style="text-align:center">العدد</th><th></th></tr></thead><tbody>
             ${p.meds.map(m => { const d = drugById(m.drugId); return `<tr>
               <td>${d ? `<b>${esc(d.name)}</b>${d.adhoc ? '<span class="tag-manual">✍ يدوي</span>' : ''}${d.form ? ` <small style="color:var(--muted)"><bdi>${esc(d.form)}</bdi></small>` : ''}` : '—'}</td>
               <td class="q"><b>${medLabel(m, d)}</b></td>
-              <td style="text-align:left;width:40px"><button class="btn danger sm icon" data-act="del-m" data-did="${m.drugId}" title="حذف">${ICON.trash}</button></td>
+              <td style="text-align:left;width:40px">${can ? `<button class="btn danger sm icon" data-act="del-m" data-did="${m.drugId}" title="حذف">${ICON.trash}</button>` : ''}</td>
             </tr>`; }).join('')}
           </tbody></table>` : `<div style="color:#9a3412;background:#fff7ed;border:1px dashed #fdba74;border-radius:9px;font-size:13px;padding:9px 12px;margin:10px 0">⏳ بانتظار تحديد العلاجات</div>`}
           ${sups.size ? `<div style="margin-bottom:10px;font-size:12px;color:var(--muted)">المستلزمات المرافقة: ${[...sups].map(([id, n]) => `<span class="chip"><bdi>${esc(supplyById(id).name)}</bdi> × ${n}</span>`).join('')}</div>` : ''}
-          <button class="btn green" data-act="meds" style="width:100%;justify-content:center">${ICON.pill}${p.meds.length ? 'تعديل / إضافة علاجات' : 'اختيار العلاجات'}</button>
+          ${can ? `<button class="btn green" data-act="meds" style="width:100%;justify-content:center">${ICON.pill}${p.meds.length ? 'تعديل / إضافة علاجات' : 'اختيار العلاجات'}</button>`
+            : `<div class="lock-note">🔒 يعدّل علاجات هذا المريض من أضافه أو مسؤول الطلبية.</div>`}
         </div>
       </div>`;
     }).join('');
@@ -1758,6 +2350,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     const btn = e.target.closest('button[data-act]'); if (!btn) return;
     const p = patientById(btn.closest('.patient').dataset.pid);
     if (!p) return renderPatients();
+    if (!canEdit(p)){ renderPatients(); return toast('🔒 يعدّل هذا المريض من أضافه أو مسؤول الطلبية.'); }
     if (btn.dataset.act === 'meds') editPatientMeds(p);
     else if (btn.dataset.act === 'edit-p'){
       editingId = p.id;
@@ -1810,7 +2403,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
           const m = p.meds.find(x => x.drugId === d.id);
           const isDose = m ? m.dose != null : sharedNow(d);
           const val = m ? (m.dose != null ? fmtN(m.dose) : m.qty) : '';
-          return editable
+          return editable && canEdit(p)
             ? `<td class="cell${m ? ' has' : ''}" data-pid="${p.id}" data-did="${d.id}"${isDose ? ' data-dose="1"' : ''}><input type="text" inputmode="${isDose ? 'decimal' : 'numeric'}" value="${val}"></td>`
             : `<td class="q">${val}</td>`; }).join('')}
       </tr>`).join('')}</tbody>
@@ -1834,9 +2427,10 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   // every sheet repeats the header, the patient number/name/chart columns and the signatures,
   // so a patient whose drugs continue on another sheet appears there again with those drugs.
   const chunk = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };
-  function renderFormPrint(){
+  function renderFormPrint(){ $('#form-print').innerHTML = formPrintHtml(); }
+  function formPrintHtml(){
     const drugs = gridDrugs(), pts = sortedPatients();
-    if (!pts.length || !drugs.length){ $('#form-print').innerHTML = `<div class="page">${sheetHead(formTitle())}${SIGNS}</div>`; return; }
+    if (!pts.length || !drugs.length) return `<div class="page">${sheetHead(formTitle())}${SIGNS}</div>`;
     const rowChunks = chunk(pts, state.rowsPerPage);
     // every sheet gets exactly perPage drug columns; the last sheet is padded with empty columns
     const colChunks = chunk(drugs, state.perPage).map(c => c.concat(Array(state.perPage - c.length).fill(null)));
@@ -1848,13 +2442,13 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
         ${sheetHead(formTitle(), total > 1 ? `<div>الصفحة: <b>${page} / ${total}</b></div>` : '')}
         ${gridTable(rows, cols, false, ri * state.rowsPerPage, ri === rowChunks.length - 1)}${SIGNS}</div>`;
     }));
-    $('#form-print').innerHTML = html;
+    return html;
   }
   $('#show-all').addEventListener('change', renderForm);
   $('#form-screen').addEventListener('change', e => {
     const td = e.target.closest('td.cell'); if (!td) return;
     const p = patientById(td.dataset.pid), drugId = td.dataset.did, isDose = !!td.dataset.dose;
-    if (!p) return renderForm();
+    if (!p || !canEdit(p)) return renderForm();
     const val = isDose ? toNum(e.target.value) : toInt(e.target.value);
     p.meds = p.meds.filter(x => x.drugId !== drugId);
     if (val) p.meds.push(isDose ? { drugId, dose: val } : { drugId, qty: val });
@@ -1866,24 +2460,93 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
     if (!drugById(drugId)) renderForm(); else renderFormPrint();
   });
 
-  $('#reset-qty').addEventListener('click', () => {
-    if (!confirm(`بدء طلبية جديدة: سيتم حذف جميع العلاجات والكميات لمرضى قسم ${session.ward} بتاريخ ${fmtDate()} عند كل المستخدمين، مع الإبقاء على أسماء المرضى. متابعة؟`)) return;
-    state.patients.forEach(p => p.meds = []); state.manual = {}; save(); renderAll(); toast('تم بدء طلبية جديدة.');
-  });
   $('#reset-all').addEventListener('click', () => {
-    if (!confirm(`سيتم حذف جميع مرضى قسم ${session.ward} بتاريخ ${fmtDate()} وعلاجاتهم نهائياً عند كل المستخدمين. متابعة؟`)) return;
+    if (!canManage()) return toast('🔒 حذف كل المرضى لمسؤول الطلبية فقط.');
+    if (!confirm(`سيتم حذف جميع مرضى هذه الطلبية (${session.shift} — ${fmtDate()}) وعلاجاتهم نهائياً، بدون حفظها في الأرشيف. متابعة؟`)) return;
     state.patients = []; state.manual = {}; save(); renderAll();
   });
 
+  // ---------- order serial number + finishing an order ----------
+  // the serial number is given the first time the order is printed (or when it is finished), so empty
+  // orders never use a number; one counter for the whole hospital app: 1, 2, 3, …
+  async function ensureSerial(){
+    if (session.order && session.order.serial) return session.order.serial;
+    const orderRef = doc(db, 'orders', session.orderId), ctr = doc(db, 'counters', 'orders');
+    const serial = await runTransaction(db, async tx => {
+      const o = await tx.get(orderRef);
+      if (o.exists() && o.data().serial) return o.data().serial;
+      const c = await tx.get(ctr);
+      const next = (c.exists() && c.data().last > 0 ? c.data().last : 0) + 1;
+      tx.set(ctr, { last: next }, { merge: true });
+      tx.set(orderRef, { ward: session.ward, date: session.date, shift: session.shift, n: session.n, serial: next, serialAt: serverTimestamp() }, { merge: true });
+      return next;
+    });
+    session.order = { ...(session.order || {}), serial };
+    return serial;
+  }
+  const MERO_RE = /mero|ميرو/i;
+  const ALB_RE = /albumin|[اأآ]لبومين/i;
+  const CLEX_RE = /clexane|enoxaparin|كليكسان|كلكسان|[اإ]ينوكساب/i;
+  const CLEX4_RE = /4000|(^|[^\d.])40\s*(mg|ملغ|مغ)|0?\.4\s*(ml|مل)/i;
+  const CLEX6_RE = /6000|(^|[^\d.])60\s*(mg|ملغ|مغ)|0?\.6\s*(ml|مل)/i;
+  // one click: save the order in the archive (names, drugs, totals), log the Meropenem days,
+  // delete the patients and open the next order of the same shift — for every user at once
+  async function finishOrder(){
+    if (!isReady() || !session.orderId) return;
+    if (!canManage()) return toast('🔒 يقفل الطلبية ويجمعها مسؤول الطلبية فقط. اختر مسؤولاً من أعلى صفحة إدخال المرضى.', 5000);
+    if (!state.patients.length) return toast('لا يوجد مرضى في هذه الطلبية.');
+    if (!confirm(`إنهاء الطلبية الحالية (${session.shift} — ${fmtDate()} — ${state.patients.length} مريض)؟\n\nسيتم حفظها في الأرشيف، ثم حذف أسماء المرضى من الشاشة عند كل المستخدمين وبدء طلبية جديدة.\nاطبعها قبل الإنهاء إذا لم تطبعها بعد (يمكن طباعتها لاحقاً من الأرشيف أيضاً).`)) return;
+    document.querySelectorAll('.finish-btn').forEach(b => b.disabled = true);
+    try{
+      const serial = await ensureSerial();
+      const who = session.user.email || session.user.uid;
+      const used = new Set(state.patients.flatMap(p => p.meds.map(m => m.drugId)));
+      const drugs = state.drugs.filter(d => used.has(d.id)).map(d => ({ id: d.id, ...drugDoc(d), adhoc: !!d.adhoc }));
+      const manual = Object.fromEntries(Object.entries(state.manual || {}).filter(([id, n]) => n > 0 && supplyById(id)));
+      const supIds = new Set([...drugs.flatMap(d => d.supplies.map(l => l.supplyId)), ...Object.keys(manual)]);
+      const snapshot = {
+        patients: sortedPatients().map(p => ({ name: p.name, chart: p.chart, meds: p.meds.map(medDoc) })),
+        drugs, supplies: state.supplies.filter(s => supIds.has(s.id)).map(s => ({ id: s.id, name: s.name })), manual
+      };
+      const meroPts = state.patients.filter(p => p.meds.some(m => { const d = drugById(m.drugId); return d && MERO_RE.test(d.name); }));
+      const slotRef = doc(db, 'slots', session.slotId), orderRef = doc(db, 'orders', session.orderId);
+      const n = session.n, ids = state.patients.map(p => p.id), { ward, date, shift } = session;
+      await runTransaction(db, async tx => {
+        const s = await tx.get(slotRef);
+        const cur = s.exists() && s.data().current > 0 ? s.data().current : 1;
+        if (cur !== n) throw Object.assign(new Error('moved'), { code: 'order-moved' });
+        tx.set(slotRef, { ward, date, shift, current: n + 1, updatedAt: serverTimestamp(), updatedBy: who }, { merge: true });
+        tx.set(orderRef, { ward, date, shift, n, serial, status: 'closed', closedAt: serverTimestamp(), closedBy: myName(), closedByUid: myUid(), snapshot }, { merge: true });
+        meroPts.forEach(p => tx.set(doc(db, 'mero', `${WARD_CODE[ward]}_${normChart(p.chart)}`),
+          { ward, chart: p.chart, name: p.name, dates: arrayUnion(date), updatedAt: serverTimestamp() }, { merge: true }));
+        ids.forEach(id => tx.delete(doc(db, 'patients', id)));
+      });
+      state.manual = {}; saveSettings();
+      toast(`✓ حُفظت الطلبية رقم ${serial} في الأرشيف وبدأت طلبية جديدة.`, 5000);
+    }catch(err){
+      console.error(err);
+      toast(err && err.code === 'order-moved' ? 'هذه الطلبية أنهاها مستخدم آخر للتو.'
+        : err && err.code === 'unavailable' ? '⚠ لا يوجد اتصال بالإنترنت — إنهاء الطلبية يحتاج اتصالاً.'
+        : '⚠ تعذر إنهاء الطلبية: ' + (err && (err.code || err.message) || err), 6000);
+    }finally{
+      document.querySelectorAll('.finish-btn').forEach(b => b.disabled = false);
+    }
+  }
+  document.addEventListener('click', e => { if (e.target.closest('.finish-btn')) finishOrder(); });
+
   // ---------- 3. summary ----------
-  function renderSummary(){
+  function renderSummary(){ $('#summary').innerHTML = summaryHtml(true); }
+  // the final order = a copy of the paper form "طلبية علاج الردهات": the ward fills only the drug name and the
+  // quantity needed (in figures and in words); المجهز / المفرد / السعر are left empty for the pharmacy
+  const RX_ROWS = 22;
+  function summaryHtml(screen){
     const rows = sortedDrugs().map(d => ({ d, n: totalFor(d.id) })).filter(r => r.n > 0);
     const auto = autoSupplies();
     const sups = sortedSupplies().map(s => {
       const a = auto.get(s.id) || 0, m = state.manual[s.id] || 0;
       return { s, a, m, t: a + m };
     }).filter(r => r.t > 0);
-    let html = sheetHead(formTitle() + ' — المجموع الكلي', `<div>عدد المرضى: <b>${state.patients.length}</b></div>`);
+    let html = '';
     // drugs and supplies in ONE table: drugs first, then the supplies that have a quantity
     const all = [
       // drugs ordered by dose: show the summed dose and the package size, printed too (the pharmacy needs it)
@@ -1891,17 +2554,43 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
         return { name: r.d.name, n: r.n, note: '', share: note ? `مجموع الجرعات <bdi dir="ltr">${esc(note)}</bdi> ÷ الفيال <bdi dir="ltr">${fmtN(perOf(r.d))} ${esc(unitOf(r.d))}</bdi>` : '' }; }),
       ...sups.map(r => ({ name: r.s.name, n: r.t, note: r.a ? `(${r.a} مع العلاجات${r.m ? ` + ${r.m} يدوي` : ''})` : '' }))
     ];
-    html += `<div class="sec-title no-print">العلاجات والمستلزمات
+    if (screen) html += `<div class="sec-title no-print">العلاجات والمستلزمات (${state.patients.length} مريض)
       <button type="button" class="btn sm amber" data-act="pick-sup" style="margin-inline-start:auto">${ICON.box}${Object.keys(state.manual).length ? 'تعديل المستلزمات' : 'إضافة مستلزمات للطلبية'}</button></div>`;
-    html += all.length ? `<table class="sum">
-      <thead><tr><th style="width:40px">ت</th><th>اسم العلاج / المستلزم</th><th style="width:100px">العدد رقماً</th><th>العدد كتابةً</th></tr></thead>
-      <tbody>${all.map((r, i) => `<tr>
-        <td class="c">${i + 1}</td>
-        <td><b>${esc(r.name)}</b>${r.note ? ` <small class="no-print" style="color:var(--muted)">${r.note}</small>` : ''}${r.share ? ` <small style="color:#1d4ed8;white-space:nowrap">(${r.share})</small>` : ''}</td>
-        <td class="num">${r.n}</td><td>${wordsOnly(r.n)}</td>
-      </tr>`).join('')}</tbody></table>` : emptyBox('لا توجد علاجات أو مستلزمات مطلوبة بعد.');
-    html += SIGNS;
-    $('#summary').innerHTML = html;
+    const m = sheetMeta();
+    const pages = all.length ? chunk(all, RX_ROWS) : [[]];
+    html += pages.map((items, pi) => {
+      const pad = Array(RX_ROWS - items.length).fill(null);
+      return `<div class="rx-page">
+        <div class="rx-head">
+          <div class="rx-serial">رقم الطلبية <b>${m.serial ? esc(m.serial) : '—'}</b>${pages.length > 1 ? `<small>الصفحة ${pi + 1} / ${pages.length}</small>` : ''}</div>
+          <div class="rx-hosp">مستشفى / <b>السلام التعليمي</b></div>
+          <div></div>
+        </div>
+        <div class="rx-title">( طلبية علاج الردهات )</div>
+        <div class="rx-meta">
+          <div>التاريخ: <b>${esc(m.date)}</b></div>
+          <div>الشفت: <b>${esc(m.shift)}</b></div>
+          <div>الطابق: <b>${esc(wardName())}</b></div>
+        </div>
+        <table class="rx">
+          <colgroup><col style="width:5%"><col style="width:31%"><col style="width:8%"><col style="width:15%"><col style="width:8%"><col style="width:15%"><col style="width:7%"><col style="width:11%"></colgroup>
+          <thead>
+            <tr><th rowspan="2">ت</th><th rowspan="2">اسم العلاج</th><th colspan="2">الاحتياج</th><th colspan="2">المجهز</th><th rowspan="2">المفرد</th><th rowspan="2">السعر</th></tr>
+            <tr><th>رقماً</th><th>كتابةً</th><th>رقماً</th><th>كتابةً</th></tr>
+          </thead>
+          <tbody>${items.map((r, i) => `<tr>
+            <td class="c">${pi * RX_ROWS + i + 1}</td>
+            <td class="nm"><bdi>${esc(r.name)}</bdi>${r.note && screen ? ` <small class="no-print rx-note">${r.note}</small>` : ''}${r.share ? ` <small class="rx-share">(${r.share})</small>` : ''}</td>
+            <td class="c num">${r.n}</td><td class="words">${wordsOnly(r.n)}</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>`).join('')}${pad.map(() => '<tr class="pad"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody>
+          <tfoot><tr><td colspan="7" class="rx-sum">المجموع</td><td></td></tr></tfoot>
+        </table>
+        <div class="rx-signs"><div>مقدم الطلب</div><div>الصيدلي السريري</div><div>الطبيب الاختصاصي</div><div>المجهز</div><div>مدير القسم</div></div>
+      </div>`;
+    }).join('');
+    if (screen && !all.length) html += `<p class="no-print" style="text-align:center;color:var(--muted)">لا توجد علاجات أو مستلزمات مطلوبة بعد.</p>`;
+    return html;
   }
   function pickSupplies(){
     openPicker({
@@ -1922,9 +2611,31 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   //      the full name shown everywhere is built from them, e.g. "Ceftriaxone Vial 1g"
   const strLabel = s => s && s.v > 0 ? `${fmtN(s.v)}${s.u}` : '';
   const composeName = (generic, dform, str) => [generic, dform, strLabel(str)].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
-  const FORM_WORDS = { vial: 'Vial', vials: 'Vial', 'فيال': 'Vial', amp: 'Ampoule', ampoule: 'Ampoule', 'أمبول': 'Ampoule', tab: 'Tablet', tablet: 'Tablet', tabs: 'Tablet', 'حبوب': 'Tablet',
-    cap: 'Capsule', capsule: 'Capsule', 'كبسول': 'Capsule', syrup: 'Syrup', 'شراب': 'Syrup', susp: 'Suspension', suspension: 'Suspension', drops: 'Drops', 'قطرة': 'Drops',
-    iv: 'IV Infusion', infusion: 'IV Infusion', supp: 'Suppository', suppository: 'Suppository', injection: 'Injection', inj: 'Injection', inhaler: 'Inhaler', cream: 'Cream', ointment: 'Ointment', sachet: 'Sachet' };
+  // dosage forms are written in Arabic. The list = these + every form already used in the shared drug list,
+  // so a new form typed once (and saved with a drug) appears in the drop-down for everybody.
+  const BASE_FORMS = ['تاب', 'كبسول', 'فيال', 'أمبول', 'شراب', 'معلق', 'قطرة', 'مغذي', 'تحميلة', 'بخاخ', 'مرهم', 'كريم'];
+  // English / other spellings (older drugs, or typed by habit) → the Arabic form
+  const FORM_WORDS = { vial: 'فيال', vials: 'فيال', 'فايل': 'فيال', amp: 'أمبول', amps: 'أمبول', ampoule: 'أمبول', ampule: 'أمبول', 'امبول': 'أمبول', 'أمبولة': 'أمبول',
+    tab: 'تاب', tabs: 'تاب', tablet: 'تاب', tablets: 'تاب', 'حبوب': 'تاب', 'حبة': 'تاب', cap: 'كبسول', caps: 'كبسول', capsule: 'كبسول', capsules: 'كبسول', 'كبسولة': 'كبسول',
+    syrup: 'شراب', susp: 'معلق', suspension: 'معلق', drops: 'قطرة', drop: 'قطرة', iv: 'مغذي', infusion: 'مغذي', 'iv infusion': 'مغذي', 'مغذي وريدي': 'مغذي',
+    supp: 'تحميلة', suppository: 'تحميلة', injection: 'حقنة', inj: 'حقنة', inhaler: 'بخاخ', nebulizer: 'نيبولايزر', 'بخاخ رذاذ': 'نيبولايزر',
+    cream: 'كريم', ointment: 'مرهم', sachet: 'ظرف' };
+  const normForm = s => { const v = String(s || '').trim().replace(/\s+/g, ' '); return FORM_WORDS[v.toLowerCase()] || v; };
+  const formsList = () => {
+    const used = state.drugs.filter(d => !d.adhoc && d.dform).map(d => normForm(d.dform));
+    return [...new Set([...BASE_FORMS, ...used.sort((a, b) => a.localeCompare(b, 'ar'))])];
+  };
+  // once per session: drugs saved with an English form ("Ceftriaxone Vial 1g") become Arabic ("Ceftriaxone فيال 1g")
+  function arabizeForms(){
+    let n = 0;
+    catalog.drugs.forEach(d => {
+      if (!d.generic || !d.dform) return;
+      const ar = normForm(d.dform);
+      if (ar === d.dform) return;
+      d.dform = ar; d.name = composeName(d.generic, ar, d.str || null); n++;
+    });
+    return n;
+  }
   // older drugs were one free-text name ("Ceftriaxone 1g vial"): split it into the three fields for editing
   function drugFields(d){
     if (d.generic) return { generic: d.generic, dform: d.dform || '', str: d.str || null };
@@ -1943,8 +2654,32 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   const dfGeneric = $('#d-generic'), dfForm = $('#d-dform'), dfStrV = $('#d-strv'), dfStrU = $('#d-stru'), dfShare = $('#d-share');
   const readDrugForm = () => {
     const v = toNum(dfStrV.value);
-    return { generic: dfGeneric.value.trim().replace(/\s+/g, ' '), dform: dfForm.value.trim().replace(/\s+/g, ' '), str: v ? { v, u: dfStrU.value } : null, share: dfShare.checked };
+    return { generic: dfGeneric.value.trim().replace(/\s+/g, ' '), dform: normForm(dfForm.value), str: v ? { v, u: dfStrU.value } : null, share: dfShare.checked };
   };
+  // ---- the dosage-form drop-down ----
+  const dfList = $('#d-dform-list');
+  function openForms(showAll){
+    const typed = dfForm.value.trim(), all = formsList();
+    const shown = showAll || !typed ? all : all.filter(f => f.includes(typed) || f.toLowerCase().includes(typed.toLowerCase()));
+    const isNew = typed && !all.includes(normForm(typed));
+    dfList.innerHTML = shown.map(f => `<button type="button" data-form="${esc(f)}"${f === normForm(typed) ? ' class="on"' : ''}>${esc(f)}</button>`).join('')
+      + (isNew ? `<button type="button" class="add" data-form="${esc(normForm(typed))}">➕ إضافة «${esc(normForm(typed))}» إلى القائمة</button>` : '')
+      + (!shown.length && !isNew ? '<div class="empty">لا يوجد</div>' : '');
+    dfList.hidden = false;
+  }
+  const closeForms = () => { dfList.hidden = true; };
+  dfForm.addEventListener('focus', () => openForms(true));
+  dfForm.addEventListener('input', () => openForms(false));
+  dfForm.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') closeForms(); });
+  dfForm.addEventListener('blur', () => setTimeout(() => { closeForms(); const v = normForm(dfForm.value); if (v !== dfForm.value) { dfForm.value = v; drugPreview(); } }, 180));
+  $('#d-dform-btn').addEventListener('click', () => { if (dfList.hidden){ openForms(true); dfForm.focus(); } else closeForms(); });
+  // mousedown (not click): picks before the field loses focus
+  dfList.addEventListener('mousedown', e => {
+    const b = e.target.closest('[data-form]'); if (!b) return;
+    e.preventDefault();
+    dfForm.value = b.dataset.form; closeForms(); drugPreview();
+    if (b.classList.contains('add')) setMsg(dfMsg, `«${b.dataset.form}» سيُضاف إلى قائمة الأشكال الدوائية عند حفظ العلاج.`, true);
+  });
   function drugPreview(){
     const f = readDrugForm(), name = composeName(f.generic, f.dform, f.str);
     $('#df-preview').innerHTML = name
@@ -1964,7 +2699,7 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   function editDrug(d){
     const f = drugFields(d);
     editingDrugId = d.id;
-    dfGeneric.value = f.generic; dfForm.value = f.dform;
+    dfGeneric.value = f.generic; dfForm.value = normForm(f.dform);
     dfStrV.value = f.str ? fmtN(f.str.v) : ''; dfStrU.value = f.str ? f.str.u : 'mg';
     dfShare.checked = d.share === true;
     $('#df-title').textContent = `تعديل: ${d.name}`;
@@ -2162,25 +2897,355 @@ isSupported().then(ok => { if (ok) getAnalytics(fbApp); }).catch(() => {});
   });
 
   // ---------- print / PDF ----------
-  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => {
-    const which = b.dataset.print, pdf = !!b.dataset.pdf;
-    $('#page-style').textContent = `@page { size: A4 ${which === 'form' ? 'landscape' : 'portrait'}; margin: 0; }`;
-    renderForm(); renderFormPrint(); renderSummary();
+  const PRINT_NAME = { form: 'استمارة-طلبية', summary: 'الطلبية-الكلية', mero: 'مرضى-الميروبينيم', watch: 'ألبومين-وكليكسان' };
+  function doPrint(name, landscape, pdf){
+    $('#page-style').textContent = `@page { size: A4 ${landscape ? 'landscape' : 'portrait'}; margin: 0; }`;
     const oldTitle = document.title;
     // the document title becomes the suggested PDF file name
-    document.title = [which === 'form' ? 'استمارة-طلبية' : 'الطلبية-الكلية', wardName(), dateIn.value, shiftSel.value].filter(Boolean).join('-').replace(/\s+/g, '-');
+    document.title = name.replace(/\s+/g, '-');
     if (pdf) toast('في نافذة الطباعة اختر الوجهة: "حفظ بتنسيق PDF" (Save as PDF) ثم اضغط حفظ', 6000);
     // Android app: window.print() does nothing in a WebView, so the native Android print dialog is used
     // (it also offers "Save as PDF")
     const nativePrint = window.AndroidPrint && typeof window.AndroidPrint.print === 'function';
     setTimeout(() => {
-      if (nativePrint) window.AndroidPrint.print(document.title, which === 'form');
+      if (nativePrint) window.AndroidPrint.print(document.title, landscape);
       else window.print();
       document.title = oldTitle;
     }, pdf ? 700 : 50);
+  }
+  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', async () => {
+    const which = b.dataset.print, pdf = !!b.dataset.pdf;
+    document.body.classList.remove('print-archive');
+    // the order gets its serial number the first time it is printed
+    if ((which === 'form' || which === 'summary') && state.patients.length && !(session.order && session.order.serial)){
+      try{ await ensureSerial(); }
+      catch(err){ console.error(err); toast('⚠ تعذر الحصول على رقم الطلبية (لا يوجد اتصال؟) — ستُطبع بدون رقم.', 5000); }
+    }
+    renderAll();
+    doPrint([PRINT_NAME[which], wardName(), dateIn.value, shiftSel.value].filter(Boolean).join('-'), which === 'form', pdf);
   }));
 
-  function renderAll(){ renderPatients(); renderForm(); renderSummary(); renderDrugs(); }
+  // ---------- current order bar (top of the patients page) ----------
+  function renderOrderBar(){
+    const box = $('#order-bar');
+    // closing the order / deleting everyone: only the person responsible for it (or the admin)
+    document.querySelectorAll('.finish-btn, #reset-all').forEach(b => { b.hidden = !canManage(); });
+    if (!session.orderId){ box.innerHTML = ''; return; }
+    const serial = session.order && session.order.serial;
+    const respUid = session.order && session.order.responsibleUid, respName = session.order && session.order.responsibleName;
+    const members = wardMembers();
+    const handOver = canManage() && members.length
+      ? `<select class="ob-resp" title="تسليم مسؤولية الطلبية لشخص آخر">
+          <option value="">${respUid ? 'تسليم المسؤولية إلى…' : 'اختر مسؤول الطلبية…'}</option>
+          ${members.filter(u => u.uid !== respUid).map(u => `<option value="${esc(u.uid)}">${esc(u.name)}</option>`).join('')}
+        </select>` : '';
+    box.innerHTML = `<div class="ob-info">
+        <span class="ob-chip">📋 الطلبية الحالية</span>
+        <b>${esc(session.shift)}</b> · ${esc(fmtDate())} · الطلبية <b>${session.n}</b> في هذا الشفت ·
+        الرقم: <b>${serial ? esc(serial) : '—'}</b>${serial ? '' : ' <small>(يُعطى عند أول طباعة)</small>'} · ${state.patients.length} مريض
+        <div class="ob-resp-row">👤 مسؤول الطلبية: ${respUid ? `<b>${esc(respName || '')}</b>${respUid === myUid() ? ' <span class="ob-me">(أنت)</span>' : ''}` : '<b class="ob-none">لم يُحدَّد بعد</b>'}
+          ${!respUid ? '<button type="button" class="btn amber sm" data-resp="me">أنا مسؤول الطلبية</button>' : ''}
+          ${handOver}
+        </div>
+        ${canManage() ? '' : '<small>يعدّل كل شخص المرضى الذين أضافهم؛ مسؤول الطلبية يعدّل الجميع ويقفل الطلبية ويجمعها.</small>'}
+      </div>
+      ${canManage() ? '<button type="button" class="btn green sm finish-btn">✓ إنهاء الطلبية وحفظها</button>' : ''}`;
+  }
+  async function setResponsible(uid, name){
+    if (!session.orderId) return;
+    try{
+      await setDoc(doc(db, 'orders', session.orderId), { ward: session.ward, date: session.date, shift: session.shift, n: session.n,
+        responsibleUid: uid, responsibleName: name, responsibleAt: serverTimestamp(), responsibleSetBy: myName() }, { merge: true });
+      toast(uid === myUid() ? '✓ أنت الآن مسؤول هذه الطلبية.' : `✓ أصبح ${name} مسؤول هذه الطلبية.`);
+    }catch(err){ console.error(err); toast('⚠ تعذر تحديد المسؤول: ' + (err.code === 'permission-denied' ? 'ليست لديك صلاحية (ربما حدده شخص آخر للتو).' : (err.code || err.message)), 6000); }
+  }
+  $('#order-bar').addEventListener('click', e => {
+    if (!e.target.closest('[data-resp="me"]')) return;
+    if (session.order && session.order.responsibleUid) return;
+    setResponsible(myUid(), myName());
+  });
+  $('#order-bar').addEventListener('change', e => {
+    const sel = e.target.closest('.ob-resp'); if (!sel || !sel.value) return;
+    const u = wardMembers().find(x => x.uid === sel.value); if (!u) return;
+    if (!confirm(`تسليم مسؤولية هذه الطلبية إلى ${u.name}؟ بعدها لن تستطيع تعديل مرضى الآخرين أو إقفال الطلبية.`)){ sel.value = ''; return; }
+    setResponsible(u.uid, u.name);
+  });
+
+  // ---------- drugs of a patient, live or from a saved order ----------
+  // live: drug names from the drug list; archive: from the drug list saved with that order
+  function medsWithNames(p, drugs){
+    return p.meds.map(m => { const d = drugs.find(x => x.id === m.drugId);
+      return d ? { name: d.name, qty: m.qty, dose: m.dose, unit: m.dose != null ? ((normStr(d.str) || strengthIn(d.name) || {}).unit || 'mg') : '' } : null; }).filter(Boolean);
+  }
+  const medQty = m => m.dose != null ? `${fmtN(m.dose)} ${m.unit}` : `× ${m.qty}`;
+  const shiftIdx = s => { const i = SHIFTS.indexOf(s); return i < 0 ? 9 : i; };
+  const closedDayOrders = list => list.filter(o => o.status === 'closed' && o.snapshot).sort((a, b) => shiftIdx(a.shift) - shiftIdx(b.shift) || a.n - b.n);
+
+  // ---------- Meropenem days ----------
+  const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  // the course that ends at the latest date ≤ upTo: a gap of more than 2 days starts a new course (Day 1)
+  function course(dates, upTo){
+    const ds = [...new Set(dates || [])].filter(d => d <= upTo).sort();
+    if (!ds.length) return null;
+    let n = 1;
+    for (let i = ds.length - 1; i > 0; i--){ if (daysBetween(ds[i - 1], ds[i]) > 2) break; n++; }
+    return { n, start: ds[ds.length - n], last: ds[ds.length - 1] };
+  }
+  const meroDatesOf = chart => { const r = meroLog.find(x => normChart(x.chart) === normChart(chart)); return r && Array.isArray(r.dates) ? r.dates : []; };
+  function renderMero(){
+    const today = session.date || dateIn.value;
+    const cur = sortedPatients().map(p => ({ p, meds: medsWithNames(p, state.drugs).filter(m => MERO_RE.test(m.name)) })).filter(x => x.meds.length);
+    let html = sheetHead(`مرضى الميروبينيم — ردهة ${esc(wardName())}`);
+    html += `<div class="sec-title">في الطلبية الحالية (${esc(session.shift)})</div>`;
+    html += cur.length ? `<table class="sum"><thead><tr><th style="width:40px">ت</th><th>اسم المريض</th><th>رقم الطبلة</th><th>اليوم</th><th>الجرعة</th></tr></thead><tbody>
+      ${cur.map((x, i) => { const c = course([...meroDatesOf(x.p.chart), today], today);
+        return `<tr><td class="c">${i + 1}</td><td><b>${esc(x.p.name)}</b></td><td class="c">${esc(x.p.chart)}</td>
+          <td class="c"><span class="day-chip">Day ${c.n}</span></td><td>${x.meds.map(m => `<bdi>${esc(m.name)}</bdi> ${esc(medQty(m))}`).join('، ')}</td></tr>`; }).join('')}
+      </tbody></table>` : emptyBox('لا يوجد مريض عليه ميروبينيم في الطلبية الحالية.');
+    const hist = meroLog.map(r => ({ r, c: course(r.dates, today) })).filter(x => x.c)
+      .sort((a, b) => b.c.last.localeCompare(a.c.last) || String(a.r.name).localeCompare(String(b.r.name), 'ar'));
+    html += `<div class="sec-title">السجل — كل من استلم ميروبينيم</div>`;
+    html += hist.length ? `<table class="sum"><thead><tr><th style="width:40px">ت</th><th>اسم المريض</th><th>رقم الطبلة</th><th>عدد الأيام</th><th>من</th><th>آخر يوم</th><th>الحالة</th></tr></thead><tbody>
+      ${hist.map((x, i) => { const on = daysBetween(x.c.last, today) <= 1;
+        return `<tr><td class="c">${i + 1}</td><td><b>${esc(x.r.name)}</b></td><td class="c">${esc(x.r.chart)}</td>
+          <td class="c"><span class="day-chip">Day ${x.c.n}</span></td><td class="c">${isoToDmy(x.c.start)}</td><td class="c">${isoToDmy(x.c.last)}</td>
+          <td class="c">${on ? '<span class="st-on">مستمر</span>' : '<span class="st-off">متوقف</span>'}</td></tr>`; }).join('')}
+      </tbody></table>` : emptyBox('لا يوجد سجل بعد. يُسجَّل المريض عند إنهاء طلبية فيها ميروبينيم.');
+    $('#mero').innerHTML = html;
+  }
+
+  // ---------- Albumin / Clexane of the day ----------
+  function renderWatch(){
+    // every patient of the day: the open order + every saved order of the same date (all shifts)
+    const entries = [];
+    sortedPatients().forEach(p => entries.push({ name: p.name, chart: p.chart, shift: session.shift, meds: medsWithNames(p, state.drugs) }));
+    closedDayOrders(dayOrders).forEach(o => (o.snapshot.patients || []).forEach(p =>
+      entries.push({ name: p.name, chart: p.chart, shift: o.shift, meds: medsWithNames(p, o.snapshot.drugs || []) })));
+    const table = (test, title, hideEmpty) => {
+      const map = new Map();
+      entries.forEach(e => {
+        const ms = e.meds.filter(m => test(m.name)); if (!ms.length) return;
+        const k = normChart(e.chart);
+        if (!map.has(k)) map.set(k, { name: e.name, chart: e.chart, items: [] });
+        ms.forEach(m => map.get(k).items.push(`<bdi>${esc(m.name)}</bdi> ${esc(medQty(m))} <small>(${esc(e.shift)})</small>`));
+      });
+      const rows = [...map.values()].sort((a, b) => normChart(a.chart).localeCompare(normChart(b.chart), undefined, { numeric: true }));
+      if (hideEmpty && !rows.length) return '';
+      return `<div class="sec-title">${title} (${rows.length})</div>` + (rows.length
+        ? `<table class="sum"><thead><tr><th style="width:40px">ت</th><th>اسم المريض</th><th>رقم الطبلة</th><th>العلاج</th></tr></thead><tbody>
+          ${rows.map((r, i) => `<tr><td class="c">${i + 1}</td><td><b>${esc(r.name)}</b></td><td class="c">${esc(r.chart)}</td><td>${r.items.join('، ')}</td></tr>`).join('')}
+          </tbody></table>`
+        : emptyBox(`لا يوجد مريض عليه ${title} اليوم.`));
+    };
+    // Clexane by strength: 4000 IU (= 40 mg / 0.4 ml) and 6000 IU (= 60 mg / 0.6 ml)
+    const isAlb = n => ALB_RE.test(n);
+    const isClex = n => CLEX_RE.test(n), c4 = n => isClex(n) && CLEX4_RE.test(normDigits(n)), c6 = n => isClex(n) && CLEX6_RE.test(normDigits(n));
+    $('#watch').innerHTML = sheetHead(`مرضى البومين وكليكسان — ردهة ${esc(wardName())}`, `<div>اليوم: <b>${esc(fmtDate())}</b></div>`)
+      + table(isAlb, 'البومين') + table(c4, 'كليكسان 4000') + table(c6, 'كليكسان 6000')
+      + table(n => isClex(n) && !c4(n) && !c6(n), 'كليكسان (جرعة أخرى)', true);
+  }
+
+  // ---------- archive ----------
+  const archDateIn = $('#arch-date');
+  archDateIn.addEventListener('change', () => { if (archDateIn.value && session.ward) listenArchive(archDateIn.value); renderArchive(); });
+  const openArch = new Set();
+  function renderArchive(){
+    if (!archDateIn.value) archDateIn.value = archiveDate || dateIn.value;
+    const list = closedDayOrders(archiveOrders);
+    const box = $('#archive');
+    if (!list.length){ box.innerHTML = `<div class="card">${emptyBox(`لا توجد طلبيات محفوظة لقسم ${esc(wardName())} بتاريخ ${esc(isoToDmy(archDateIn.value))}.`)}</div>`; return; }
+    box.innerHTML = list.map(o => {
+      const pts = o.snapshot.patients || [], t = o.closedAt && o.closedAt.toDate ? o.closedAt.toDate() : null;
+      const open = openArch.has(o.id);
+      return `<div class="card arch" data-oid="${esc(o.id)}">
+        <div class="arch-head">
+          <div class="arch-no">رقم<b>${esc(o.serial || '—')}</b></div>
+          <div class="grow"><div class="arch-t">${esc(o.shift)} — الطلبية ${esc(o.n)} في الشفت</div>
+            <div class="sub">${pts.length} مريض · ${esc(isoToDmy(o.date))}${t ? ` · أُنهيت ${t.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })}` : ''}${o.closedBy ? ` · ${esc(o.closedBy)}` : ''}</div></div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn ghost sm" data-arch="names">${open ? 'إخفاء الأسماء' : '👥 الأسماء والعلاجات'}</button>
+          <button type="button" class="btn blue sm" data-arch="form">🖨 الاستمارة / PDF</button>
+          <button type="button" class="btn rose sm" data-arch="summary">🖨 الطلبية الكلية / PDF</button>
+        </div>
+        ${open ? `<table class="sum" style="margin-top:10px"><thead><tr><th style="width:40px">ت</th><th>اسم المريض</th><th>رقم الطبلة</th><th>العلاجات</th></tr></thead><tbody>
+          ${pts.map((p, i) => `<tr><td class="c">${i + 1}</td><td><b>${esc(p.name)}</b></td><td class="c">${esc(p.chart)}</td>
+            <td>${medsWithNames(p, o.snapshot.drugs || []).map(m => `<bdi>${esc(m.name)}</bdi> ${esc(medQty(m))}`).join('، ') || '—'}</td></tr>`).join('')}
+          </tbody></table>` : ''}
+      </div>`;
+    }).join('');
+  }
+  $('#archive').addEventListener('click', e => {
+    const b = e.target.closest('[data-arch]'); if (!b) return;
+    const o = archiveOrders.find(x => x.id === b.closest('.arch').dataset.oid); if (!o) return;
+    if (b.dataset.arch === 'names'){ openArch.has(o.id) ? openArch.delete(o.id) : openArch.add(o.id); return renderArchive(); }
+    printArchived(o, b.dataset.arch);
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-archive'));
+  // a saved order is printed exactly as it was: its own patients, drugs, supplies, date, shift and serial
+  function printArchived(o, which){
+    const snap = o.snapshot, saved = state;
+    state = { ...state, ward: o.ward,
+      drugs: (snap.drugs || []).map(d => Object.assign(drugFromDoc(d.id, d), d.adhoc ? { adhoc: true } : {})),
+      supplies: (snap.supplies || []).map(s => ({ id: s.id, name: s.name })),
+      patients: (snap.patients || []).map((p, i) => ({ id: 'a' + i, name: p.name, chart: p.chart, meds: p.meds || [] })),
+      manual: snap.manual || {} };
+    printMeta = { date: isoToDmy(o.date), shift: o.shift, serial: o.serial, n: o.n };
+    const showAll = $('#show-all').checked; $('#show-all').checked = false;
+    try{
+      $('#arch-form').innerHTML = which === 'form' ? formPrintHtml() : '';
+      $('#arch-sum').innerHTML = which === 'summary' ? summaryHtml(false) : '';
+    }finally{ state = saved; printMeta = null; $('#show-all').checked = showAll; }
+    document.body.classList.add('print-archive');
+    doPrint([PRINT_NAME[which], o.ward, o.date, o.shift, 'رقم-' + (o.serial || '')].join('-'), which === 'form', false);
+  }
+
+  // ---------- program colour ----------
+  const THEMES = ['blue', 'green', 'pink', 'gray'], TKEY = 'wardDrugOrder.theme';
+  function setTheme(t){
+    if (!THEMES.includes(t)) t = 'blue';
+    document.documentElement.dataset.theme = t;
+    document.querySelectorAll('.themes [data-theme]').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--pri').trim();
+  }
+  document.querySelectorAll('.themes [data-theme]').forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.theme); lsSet(TKEY, b.dataset.theme); }));
+  setTheme(lsGet(TKEY));
+
+  // ---------- users (admin only): approve sign-ups and choose each person's wards ----------
+  // ---------- accounts: program admin + ward managers ----------
+  // admin: approves new accounts and ticks their wards, appoints one manager per ward, deletes accounts.
+  // A ward that has a manager needs his approval too: the admin's tick puts the ward in "wardsPending",
+  // the ward manager moves it to "wards" (or refuses). A ward manager can also take people out of his ward
+  // and delete accounts that belong only to his ward(s).
+  const STATUS_AR = { pending: 'بانتظار موافقة مدير البرنامج', approved: 'مُوافق عليه', rejected: 'موقوف / مرفوض' };
+  const managerOf = w => allUsers.find(u => u.status === 'approved' && (u.manages || []).includes(w));
+  const onlyMine = list => (list || []).every(w => myManages().includes(w));
+  const canDeleteUser = u => u.uid !== myUid() && u.role !== 'admin' && (isAdmin()
+    || (isWardMgr() && !(u.manages || []).length && onlyMine(u.wards) && onlyMine(u.wardsPending)
+        && ((u.wards || []).length || (u.wardsPending || []).length || myManages().includes(u.requestedWard))));
+  function userHead(u){
+    const admin = u.role === 'admin', mg = u.manages || [];
+    return `<div class="arch-head"><div class="grow">
+        <div class="arch-t">${esc(u.name || '—')}${admin ? ' <span class="ob-chip">مدير البرنامج</span>' : ''}${mg.map(w => ` <span class="ob-chip mgr">مسؤول ${esc(w)}</span>`).join('')}</div>
+        <div class="sub" dir="ltr" style="text-align:right">${esc(u.email || '')}</div>
+        <div class="sub">${esc(STATUS_AR[u.status] || '')}${u.requestedWard ? ` · طلب ردهة: <b>${esc(u.requestedWard)}</b>` : ''}</div>
+      </div></div>`;
+  }
+  const delBtn = u => canDeleteUser(u) ? `<button type="button" class="btn danger sm ghost-danger" data-u="delete">🗑 حذف الحساب نهائياً</button>` : '';
+  function renderUsers(){
+    const box = $('#users');
+    if (!isAdmin() && !isWardMgr()){ box.innerHTML = ''; return; }
+    const order = { pending: 0, approved: 1, rejected: 2 };
+    const sorted = list => [...list].sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || String(a.name).localeCompare(String(b.name), 'ar'));
+    if (isAdmin()){
+      const approved = allUsers.filter(u => u.status === 'approved' && u.role !== 'admin');
+      const mgrs = `<div class="card mgr-card"><h3>👤 مسؤولو الردهات</h3>
+        <div class="sub">مسؤول الردهة يوافق (بعد موافقتك) على من يدخل ردهته، ويستطيع إخراج أو حذف حسابات ردهته.</div>
+        <div class="mgr-grid">${WARDS.map(w => { const m = managerOf(w);
+          return `<label>${esc(w)}<select class="g-select" data-mgr="${esc(w)}"><option value="">— بدون مسؤول —</option>
+            ${approved.filter(u => (u.wards || []).includes(w) || (m && m.uid === u.uid)).map(u => `<option value="${esc(u.uid)}"${m && m.uid === u.uid ? ' selected' : ''}>${esc(u.name)}</option>`).join('')}
+          </select></label>`; }).join('')}</div>
+        <div class="sub">لا يظهر في القائمة إلا من وافقت على دخوله تلك الردهة.</div></div>`;
+      const list = sorted(allUsers);
+      box.innerHTML = mgrs + (list.length ? list.map(u => {
+        const me = u.uid === myUid(), admin = u.role === 'admin', pend = u.wardsPending || [];
+        const ticked = u.status === 'approved' ? [...(u.wards || []), ...pend] : [u.requestedWard].filter(Boolean);
+        return `<div class="card user-card st-${esc(u.status || '')}" data-uid="${esc(u.uid)}">${userHead(u)}
+          ${admin ? '<div class="sub">لمدير البرنامج كل الردهات وكل الصلاحيات.</div>' : `
+          <div class="user-wards">${WARDS.map(w => `<label><input type="checkbox" value="${esc(w)}"${ticked.includes(w) ? ' checked' : ''}> ${esc(w)}${pend.includes(w) ? ' <small class="wait">⏳ بانتظار مسؤول الردهة</small>' : ''}</label>`).join('')}</div>
+          ${pend.length ? `<div class="sub">⏳ بانتظار موافقة مسؤول: ${pend.map(w => `<b>${esc(w)}</b> <button type="button" class="link" data-u="force" data-w="${esc(w)}">موافقة نهائية بدون انتظار</button>`).join(' · ')}</div>` : ''}
+          <div class="row">
+            <button type="button" class="btn green sm" data-u="approve">${u.status === 'approved' ? '✓ حفظ الردهات' : '✓ موافقة'}</button>
+            ${u.status !== 'rejected' ? `<button type="button" class="btn danger sm" data-u="reject">${u.status === 'approved' ? 'إيقاف الحساب' : 'رفض'}</button>` : ''}
+            ${delBtn(u)}
+          </div>`}
+          ${me ? '<div class="sub">(هذا حسابك)</div>' : ''}
+        </div>`;
+      }).join('') : `<div class="card">${emptyBox('لا توجد حسابات بعد.')}</div>`);
+      return;
+    }
+    // ward manager: the people of his ward(s) and those waiting for his approval
+    const mine = myManages();
+    const list = sorted(allUsers.filter(u => u.uid !== myUid() && u.role !== 'admin' && (
+      (u.wards || []).some(w => mine.includes(w)) || (u.wardsPending || []).some(w => mine.includes(w))
+      || (u.status === 'pending' && mine.includes(u.requestedWard)))));
+    box.innerHTML = `<div class="card mgr-card"><h3>👤 أنت مسؤول: ${mine.map(esc).join('، ')}</h3>
+      <div class="sub">توافق على من وافق عليه مدير البرنامج لدخول ردهتك، وتستطيع إخراج أو حذف حسابات ردهتك.</div></div>`
+      + (list.length ? list.map(u => {
+        const rows = mine.map(w => (u.wardsPending || []).includes(w)
+          ? `<div class="mgr-row"><span>⏳ يطلب دخول <b>${esc(w)}</b></span>
+              <button type="button" class="btn green sm" data-u="m-ok" data-w="${esc(w)}">✓ موافقة</button>
+              <button type="button" class="btn danger sm" data-u="m-no" data-w="${esc(w)}">✗ رفض</button></div>`
+          : (u.wards || []).includes(w)
+            ? `<div class="mgr-row"><span>✓ يعمل في <b>${esc(w)}</b></span>
+                <button type="button" class="btn danger sm" data-u="m-out" data-w="${esc(w)}">إخراج من الردهة</button></div>` : '').join('');
+        return `<div class="card user-card st-${esc(u.status || '')}" data-uid="${esc(u.uid)}">${userHead(u)}
+          ${u.status === 'pending' ? '<div class="sub">⏳ لم يوافق مدير البرنامج على هذا الحساب بعد — بعد موافقته يظهر لك هنا لتوافق أنت.</div>' : rows}
+          <div class="row">${delBtn(u)}</div></div>`;
+      }).join('') : `<div class="card">${emptyBox('لا توجد طلبات أو حسابات في ردهتك.')}</div>`);
+  }
+  $('#users').addEventListener('change', async e => {
+    const sel = e.target.closest('[data-mgr]'); if (!sel || !isAdmin()) return;
+    const w = sel.dataset.mgr, uid = sel.value, b = writeBatch(db);
+    // one manager per ward: take the ward from the old manager, give it to the new one (who also gets the ward)
+    allUsers.filter(u => (u.manages || []).includes(w) && u.uid !== uid)
+      .forEach(u => b.set(doc(db, 'users', u.uid), { manages: (u.manages || []).filter(x => x !== w) }, { merge: true }));
+    const nu = allUsers.find(u => u.uid === uid);
+    if (nu) b.set(doc(db, 'users', uid), { manages: [...new Set([...(nu.manages || []), w])], wards: [...new Set([...(nu.wards || []), w])],
+      wardsPending: (nu.wardsPending || []).filter(x => x !== w) }, { merge: true });
+    try{ await b.commit(); toast(nu ? `✓ ${nu.name} مسؤول ${w}` : `أصبحت ${w} بدون مسؤول.`); }
+    catch(err){ console.error(err); toast('⚠ تعذر الحفظ: ' + (err.code || err.message), 6000); }
+  });
+  $('#users').addEventListener('click', async e => {
+    const b = e.target.closest('[data-u]'); if (!b || (!isAdmin() && !isWardMgr())) return;
+    const card = b.closest('.user-card'), u = card && allUsers.find(x => x.uid === card.dataset.uid); if (!u) return;
+    const ref = doc(db, 'users', u.uid), act = b.dataset.u, w = b.dataset.w;
+    const stamp = { wardsBy: myName(), wardsAt: serverTimestamp() };
+    try{
+      if (act === 'delete'){
+        if (!canDeleteUser(u)) return;
+        if (!confirm(`حذف حساب ${u.name} نهائياً من البرنامج؟\n\nيختفي من قائمة الحسابات ولا يستطيع فتح بيانات أي ردهة. إذا سجّل دخولاً مرة أخرى بنفس الإيميل يظهر كطلب جديد ينتظر الموافقة.`)) return;
+        await deleteDoc(ref);
+        return toast(`🗑 حُذف حساب ${u.name}.`);
+      }
+      if (isAdmin()){
+        if (act === 'approve'){
+          const ticked = [...card.querySelectorAll('.user-wards input:checked')].map(i => i.value);
+          if (!ticked.length) return toast('اختر ردهة واحدة على الأقل.');
+          // a ward with a manager (other than me / this person) waits for the manager — unless already granted
+          const wards = [], wardsPending = [];
+          ticked.forEach(x => { const m = managerOf(x);
+            if ((u.wards || []).includes(x) || !m || m.uid === myUid() || m.uid === u.uid) wards.push(x); else wardsPending.push(x); });
+          await setDoc(ref, { status: 'approved', wards, wardsPending, approvedBy: myName(), approvedAt: serverTimestamp(),
+            manages: (u.manages || []).filter(x => ticked.includes(x)) }, { merge: true });
+          toast(`✓ ${u.name}` + (wards.length ? `: يدخل ${wards.join('، ')}` : '') + (wardsPending.length ? ` — بانتظار مسؤول ${wardsPending.join('، ')}` : ''), 6000);
+        } else if (act === 'force'){
+          await setDoc(ref, { wards: [...new Set([...(u.wards || []), w])], wardsPending: (u.wardsPending || []).filter(x => x !== w), ...stamp }, { merge: true });
+          toast(`✓ ${u.name}: يدخل ${w}`);
+        } else if (act === 'reject'){
+          if (!confirm(`${u.status === 'approved' ? 'إيقاف حساب' : 'رفض طلب'} ${u.name}؟ لن يستطيع فتح بيانات أي ردهة.`)) return;
+          await setDoc(ref, { status: 'rejected', wards: [], wardsPending: [], manages: [], approvedBy: myName(), approvedAt: serverTimestamp() }, { merge: true });
+          toast(`تم ${u.status === 'approved' ? 'إيقاف' : 'رفض'} ${u.name}.`);
+        }
+        return;
+      }
+      // ward manager — only for his own wards
+      if (!w || !myManages().includes(w)) return;
+      if (act === 'm-ok'){
+        await setDoc(ref, { wards: [...new Set([...(u.wards || []), w])], wardsPending: (u.wardsPending || []).filter(x => x !== w), ...stamp }, { merge: true });
+        toast(`✓ ${u.name}: يدخل ${w}`);
+      } else if (act === 'm-no'){
+        if (!confirm(`رفض دخول ${u.name} إلى ${w}؟`)) return;
+        await setDoc(ref, { wardsPending: (u.wardsPending || []).filter(x => x !== w), ...stamp }, { merge: true });
+        toast(`رُفض دخول ${u.name} إلى ${w}.`);
+      } else if (act === 'm-out'){
+        if (!confirm(`إخراج ${u.name} من ${w}؟ لن يستطيع فتح بياناتها.`)) return;
+        await setDoc(ref, { wards: (u.wards || []).filter(x => x !== w), ...stamp }, { merge: true });
+        toast(`أُخرج ${u.name} من ${w}.`);
+      }
+    }catch(err){ console.error(err); toast('⚠ تعذر الحفظ: ' + (err.code === 'permission-denied' ? 'ليست لديك صلاحية لذلك.' : (err.code || err.message)), 6000); }
+  });
+  function renderAll(){ renderPatients(); renderForm(); renderSummary(); renderDrugs(); renderMero(); renderWatch(); renderArchive(); renderUsers(); }
   renderAll();
 
   // ---------- remove the "Powered by Netlify" badge added by the host ----------
